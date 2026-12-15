@@ -42,7 +42,7 @@
 \score {
   <<
     \include "Parts/O_quam_dulcis_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/O_quam_dulcis_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/O_quam_dulcis_Lyrics.ly" } }
 
     \include "Parts/O_quam_dulcis_Basso.ly"
   >>
@@ -58,7 +58,7 @@
 \score {
   <<
     \include "Parts/Alleluia_haec_dies_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Alleluia_haec_dies_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Alleluia_haec_dies_Lyrics.ly" } }
 
     \include "Parts/Alleluia_haec_dies_Basso.ly"
   >>
@@ -74,7 +74,7 @@
 \score {
   <<
     \include "Parts/Gaudete_omnes_laetamini_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Gaudete_omnes_laetamini_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Gaudete_omnes_laetamini_Lyrics.ly" } }
 
     \include "Parts/Gaudete_omnes_laetamini_Basso.ly"
   >>
@@ -90,7 +90,7 @@
 \score {
   <<
     \include "Parts/Quid_vidistis_Pastores_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Quid_vidistis_Pastores_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Quid_vidistis_Pastores_Lyrics.ly" } }
 
     \include "Parts/Quid_vidistis_Pastores_Basso.ly"
   >>
@@ -110,7 +110,7 @@
 \score {
   <<
     \include "Parts/Alleluia_Gaudeamus_omnes_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Alleluia_Gaudeamus_omnes_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Alleluia_Gaudeamus_omnes_Lyrics.ly" } }
 
     \include "Parts/Alleluia_Gaudeamus_omnes_Basso.ly"
   >>
@@ -126,7 +126,7 @@
 \score {
   <<
     \include "Parts/O_quam_pulchra_es_amica_mea_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/O_quam_pulchra_es_amica_mea_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/O_quam_pulchra_es_amica_mea_Lyrics.ly" } }
 
     \include "Parts/O_quam_pulchra_es_amica_mea_Basso.ly"
   >>
@@ -142,7 +142,7 @@
 \score {
   <<
     \include "Parts/Domine_ne_in_furore_tuo_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Domine_ne_in_furore_tuo_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Domine_ne_in_furore_tuo_Lyrics.ly" } }
 
     \include "Parts/Domine_ne_in_furore_tuo_Basso.ly"
   >>
@@ -158,7 +158,7 @@
 \score {
   <<
     \include "Parts/Si_bona_suscepimus_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Si_bona_suscepimus_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Si_bona_suscepimus_Lyrics.ly" } }
 
     \include "Parts/Si_bona_suscepimus_Basso.ly"
   >>
@@ -174,7 +174,7 @@
 \score {
   <<
     \include "Parts/Gaudeant_Angeli_canentes_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Gaudeant_Angeli_canentes_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Gaudeant_Angeli_canentes_Lyrics.ly" } }
 
     \include "Parts/Gaudeant_Angeli_canentes_Basso.ly"
   >>
@@ -194,7 +194,7 @@
 \score {
   <<
     \include "Parts/Benedicta_sit_Sancta_Trinitas_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Benedicta_sit_Sancta_Trinitas_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Benedicta_sit_Sancta_Trinitas_Lyrics.ly" } }
 
     \include "Parts/Benedicta_sit_Sancta_Trinitas_Basso.ly"
   >>
@@ -210,7 +210,7 @@
 \score {
   <<
     \include "Parts/Recordare_Domine_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Recordare_Domine_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Recordare_Domine_Lyrics.ly" } }
 
     \include "Parts/Recordare_Domine_Basso.ly"
   >>
@@ -226,7 +226,7 @@
 \score {
   <<
     \include "Parts/Peccavi_Canto.ly"
-    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" \include "Parts/Peccavi_Lyrics.ly" }
+    \context Lyrics = "lmelodyAlt" \lyricmode  { \lyricsto "melodyAlt" { \include "Parts/Peccavi_Lyrics.ly" } }
 
     \include "Parts/Peccavi_Basso.ly"
   >>
@@ -242,7 +242,7 @@
 \score {
   <<
     \include "Parts/Gaudent_in_caelis_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Gaudent_in_caelis_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Gaudent_in_caelis_Lyrics.ly" } }
 
     \include "Parts/Gaudent_in_caelis_Basso.ly"
   >>
@@ -258,7 +258,7 @@
 \score {
   <<
     \include "Parts/Adoramus_te_Christe_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Adoramus_te_Christe_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Adoramus_te_Christe_Lyrics.ly" } }
 
     \include "Parts/Adoramus_te_Christe_Basso.ly"
   >>
@@ -274,7 +274,7 @@
 \score {
   <<
     \include "Parts/Ecce_Sacerdos_magnus_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Ecce_Sacerdos_magnus_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Ecce_Sacerdos_magnus_Lyrics.ly" } }
 
     \include "Parts/Ecce_Sacerdos_magnus_Basso.ly"
   >>
@@ -290,7 +290,7 @@
 \score {
   <<
     \include "Parts/Vulnerasti_cor_meum_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Vulnerasti_cor_meum_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Vulnerasti_cor_meum_Lyrics.ly" } }
 
     \include "Parts/Vulnerasti_cor_meum_Basso.ly"
   >>
@@ -306,7 +306,7 @@
 \score {
   <<
     \include "Parts/O_quam_metuendus_est_locus_iste_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/O_quam_metuendus_est_locus_iste_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/O_quam_metuendus_est_locus_iste_Lyrics.ly" } }
 
     \include "Parts/O_quam_metuendus_est_locus_iste_Basso.ly"
   >>
@@ -322,7 +322,7 @@
 \score {
   <<
     \include "Parts/Veni_Sponsa_Christi_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Veni_Sponsa_Christi_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Veni_Sponsa_Christi_Lyrics.ly" } }
 
     \include "Parts/Veni_Sponsa_Christi_Basso.ly"
   >>
@@ -338,7 +338,7 @@
 \score {
   <<
     \include "Parts/Ave_verum_Corpus_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Ave_verum_Corpus_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Ave_verum_Corpus_Lyrics.ly" } }
 
     \include "Parts/Ave_verum_Corpus_Basso.ly"
   >>
@@ -358,7 +358,7 @@
 \score {
   <<
     \include "Parts/Prebe_mihi_cor_fili_Canto.ly"
-    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" \include "Parts/Prebe_mihi_cor_fili_Lyrics.ly" }
+    \context Lyrics = "lmelodySop" \lyricmode  { \lyricsto "melodySop" { \include "Parts/Prebe_mihi_cor_fili_Lyrics.ly" } }
 
     \include "Parts/Prebe_mihi_cor_fili_Basso.ly"
   >>
