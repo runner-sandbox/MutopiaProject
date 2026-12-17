@@ -12,7 +12,8 @@
 #   log-gone.tsv piece, line of the log of BASE that HEAD lacks
 #   files.tsv    piece, file, only-base or only-head
 #   pages.tsv    piece, PDF, pages in BASE, pages in HEAD
-#   body.tsv     piece, PDF whose text above the footer zone differs
+#   body.tsv     piece, PDF whose words of some page differ, leaving out
+#                the words in the footer zone of the page in either build
 #   footers.tsv  piece, PDF, footer zone of the first and last pages of
 #                BASE, then of HEAD
 #   midi.tsv     piece, MIDI file that differs
@@ -63,12 +64,23 @@ height() {
   pdfinfo -- "$1" 2>/dev/null |
     sed --quiet 's/^Page size: *[0-9.]* x \([0-9]*\).*/\1/p'  || true
 }
-# Text of every page above the footer zone
-body() {
+# Text of the footer zone of every page, the pages ended by form feeds
+zone_text() {
   local h
   h=$(height "$1")
   h=${h:-842}
-  pdftotext -q -x 0 -y 0 -W 100000 -H $((h - zone)) -- "$1" - 2>/dev/null || true
+  pdftotext -q -x 0 -y $((h - zone)) -W 100000 -H "$zone" -- "$1" - 2>/dev/null || true
+}
+# Lines of a page number and a word for each word of the full text FULL
+# that is in neither footer zone of its page, ZONE1 and ZONE2, sorted
+page_words() {
+  awk -v RS='\f' '
+    FILENAME == ARGV[1] || FILENAME == ARGV[2] {
+      for (i = 1; i <= NF; i++) zone[FNR, $i] = 1
+      next
+    }
+    { for (i = 1; i <= NF; i++) if (!((FNR, $i) in zone)) print FNR "\t" $i }
+  ' "$1" "$2" "$3" | LC_ALL=C sort
 }
 # Text of the footer zone of page N, on one line
 foot() {
@@ -80,7 +92,7 @@ foot() {
 }
 norm_log() {
   [[ -f $1 ]] || return 0
-  sed --regexp-extended 's#(/tmp|/home/runner/work/_temp)/tmp\.[A-Za-z0-9]+#TMP#g; s#/home/runner/work/[^ :]*/(_base|_repub)/#ROOT/#g; s#/home/runner/work/[^ :]*/MutopiaProject/#ROOT/#g' -- "$1" |
+  sed --regexp-extended 's#/[^ :]*/tmp\.[A-Za-z0-9]+#TMP#g; s#/home/runner/work/[^ :]*/(_base|_repub)/#ROOT/#g; s#/home/runner/work/[^ :]*/MutopiaProject/#ROOT/#g' -- "$1" |
     LC_ALL=C sort --unique
 }
 listing() { (cd -- "$1" && find . -type f -name "$2" -printf '%P\n' | LC_ALL=C sort); }
@@ -123,11 +135,15 @@ compare_piece() {
     if [[ -f $tmp/b/$pdf ]]; then
       pb=$(pages "$tmp/b/$pdf")
       [[ $pb == "$ph" ]] || printf '%s\t%s\t%s\t%s\n' "$piece" "$pdf" "$pb" "$ph" >>"$out/pages.tsv"
-      body "$tmp/b/$pdf" >"$tmp/body-b"
-      body "$tmp/h/$pdf" >"$tmp/body-h"
-      if ! cmp --silent -- "$tmp/body-b" "$tmp/body-h"; then
+      pdftotext -q -- "$tmp/b/$pdf" "$tmp/full-b" 2>/dev/null || : >"$tmp/full-b"
+      pdftotext -q -- "$tmp/h/$pdf" "$tmp/full-h" 2>/dev/null || : >"$tmp/full-h"
+      zone_text "$tmp/b/$pdf" >"$tmp/zone-b"
+      zone_text "$tmp/h/$pdf" >"$tmp/zone-h"
+      page_words "$tmp/zone-b" "$tmp/zone-h" "$tmp/full-b" >"$tmp/words-b"
+      page_words "$tmp/zone-b" "$tmp/zone-h" "$tmp/full-h" >"$tmp/words-h"
+      if ! cmp --silent -- "$tmp/words-b" "$tmp/words-h"; then
         printf '%s\t%s\n' "$piece" "$pdf" >>"$out/body.tsv"
-        diff -- "$tmp/body-b" "$tmp/body-h" | head --lines=60 \
+        diff -- <(uniq --count "$tmp/words-b") <(uniq --count "$tmp/words-h") | head --lines=60 \
           >"$out/diffs/${piece//\//_}__${pdf//\//_}.diff" || true
       fi
       printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$piece" "$pdf" "$(foot "$tmp/b/$pdf" 1)" \
