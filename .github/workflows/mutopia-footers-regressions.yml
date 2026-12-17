@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# Regressions of MutopiaProject/MutopiaProject#1204, the generated footers:
+# every piece engraved at BASE, the commit before the pull request, and at
+# HEAD, its last commit, then the published sources of HEAD engraved
+# without the catalog, which should print the same footers.  Each shard
+# compares the three builds of its pieces with compare-shard.sh, and the
+# site jobs build the website and the books of both commits.
+name: mutopia-footers-regressions
+on: push
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  BASE: 963bbb3ab8d8c1635cca98af802c6b020ee5824c
+  HEAD: a469d88aa876bd50c047aa3565e1d4d99300c1a7
+jobs:
+  shard:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SHARD: ${{ matrix.shard }}/16
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ env.HEAD }}
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ env.BASE }}
+          path: _base
+      - uses: actions/checkout@main
+        with:
+          path: _session
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: sudo apt-get update --quiet && sudo apt-get install --yes --no-install-recommends poppler-utils
+      # Outputs of the deployment of HEAD on master, with the paths of
+      # pages.yml
+      - uses: actions/cache/restore@main
+        with:
+          path: |
+            build/stamps
+            build/meta
+            build/logs
+            build/ly
+            dist/ftp
+          key: pieces-${{ matrix.shard }}-of-16-${{ env.HEAD }}
+      - name: Build HEAD
+        run: nix develop --command bash -c 'make prune && make --jobs="$(nproc)" pack'
+      - name: Build BASE
+        run: nix develop --command bash -c 'cd _base && make --jobs="$(nproc)" pack'
+      # Published sources of the pieces of HEAD over its tree, compiled
+      # with the options of engrave-piece.sh but without the catalog
+      - name: Build the published sources of HEAD
+        run: |
+          mkdir _repub
+          git archive HEAD | tar --extract --directory=_repub
+          while IFS= read -r meta; do
+            piece=${meta#build/meta/}
+            piece=${piece%.scm}
+            name=${piece##*/}
+            grep --quiet --line-regexp ' (status . ok)' "$meta" || continue
+            if [[ -f dist/ftp/$piece/$name-lys.zip ]]; then
+              # The -lys directories of HaydnFJ/O76 link to that of op76-n1
+              find "_repub/ftp/$piece" -type l -delete
+              unzip -q -o "dist/ftp/$piece/$name-lys.zip" -d "_repub/ftp/$(dirname "$piece")"
+            elif [[ -f dist/ftp/$piece/$name.ly ]]; then
+              cp "dist/ftp/$piece/$name.ly" "_repub/ftp/$piece/$name.ly"
+            fi
+          done < <(find build/meta -name '*.scm' | LC_ALL=C sort)
+          sed --in-place \
+            --expression='s/ --include="\$catalog" \\$/ \\/' \
+            --expression='/--define-default=include-settings=\(footer\|composers\)\.ily/d' \
+            _repub/build-aux/engrave-piece.sh
+          if grep --line-number -- '--define-default=include-settings=\|--include="\$catalog"' _repub/build-aux/engrave-piece.sh; then
+            echo 'engrave-piece.sh still includes the catalog' >&2
+            exit 1
+          fi
+          nix develop --command bash -c 'cd _repub && make --jobs="$(nproc)" pack'
+      - name: Compare
+        run: bash _session/compare-shard.sh _base . _repub report
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: report-${{ matrix.shard }}
+          path: report
+      - uses: actions/upload-artifact@main
+        with:
+          name: base-shard-${{ matrix.shard }}
+          path: _base/build/shard.tar
+          retention-days: 3
+      - uses: actions/upload-artifact@main
+        with:
+          name: head-shard-${{ matrix.shard }}
+          path: build/shard.tar
+          retention-days: 3
+  site:
+    needs: shard
+    strategy:
+      fail-fast: false
+      matrix:
+        commit: [base, head]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ matrix.commit == 'base' && env.BASE || env.HEAD }}
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@main
+        with:
+          pattern: ${{ matrix.commit }}-shard-*
+          path: shards
+      - run: nix develop --command make unpack SHARDS='shards/*/shard.tar'
+      - run: nix develop --command make site SITE_URL=https://example.org SITE_PATH=/
+      - run: nix develop --command make summary >build/summary.md
+      - name: Check, keeping the report
+        run: |
+          nix develop --command make --keep-going check >build/check.txt 2>&1 ||
+            echo "make check exited with $?" >>build/check.txt
+      - run: tar --create --ignore-failed-read --file=site.tar build/catalog.scm build/site build/books build/summary.md build/check.txt
+      - uses: actions/upload-artifact@main
+        with:
+          name: site-${{ matrix.commit }}
+          path: site.tar
+          retention-days: 3
