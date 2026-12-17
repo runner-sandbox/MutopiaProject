@@ -20,14 +20,15 @@
 #                generated footer
 #   repub.tsv    piece, PDF, how REPUB differs from HEAD: bytes, text, or
 #                pages, or the status of REPUB
+#   errors.tsv   piece, error message of a tool
 #
 # Usage: compare-shard.sh BASE HEAD REPUB OUT
-set -euo pipefail
+set -uo pipefail
 base=$1 head=$2 repub=$3 out=$4
 mkdir --parents -- "$out/diffs"
 tmp=$(mktemp --directory)
 trap 'rm --recursive --force -- "$tmp"' EXIT
-for report in status log-new log-gone files pages body footers midi source repub; do
+for report in status log-new log-gone files pages body footers midi source repub errors; do
   : >"$out/$report.tsv"
 done
 
@@ -79,26 +80,29 @@ foot() {
 }
 norm_log() {
   [[ -f $1 ]] || return 0
-  sed --regexp-extended 's#/tmp/tmp\.[A-Za-z0-9]+#TMP#g; s#/home/runner/work/[^ :]*/(_base|_repub)/#ROOT/#g; s#/home/runner/work/[^ :]*/MutopiaProject/#ROOT/#g' -- "$1" |
+  sed --regexp-extended 's#(/tmp|/home/runner/work/_temp)/tmp\.[A-Za-z0-9]+#TMP#g; s#/home/runner/work/[^ :]*/(_base|_repub)/#ROOT/#g; s#/home/runner/work/[^ :]*/MutopiaProject/#ROOT/#g' -- "$1" |
     LC_ALL=C sort --unique
 }
 listing() { (cd -- "$1" && find . -type f -name "$2" -printf '%P\n' | LC_ALL=C sort); }
+# Lines of the file or stream B that A lacks, in the order of B
+missing_from() { awk 'FILENAME == ARGV[1] { seen[$0]; next } !($0 in seen)' "$1" "$2"; }
 
 {
   find "$base/build/meta" -name '*.scm' -printf '%P\n'
   find "$head/build/meta" -name '*.scm' -printf '%P\n'
 } | sed 's/\.scm$//' | LC_ALL=C sort --unique >"$tmp/pieces"
 
-while IFS= read -r piece; do
+compare_piece() {
+  local piece=$1 sb sh sr pdf mid pb ph kind
   sb=$(status_of "$base" "$piece")
   sh=$(status_of "$head" "$piece")
   sr=$(status_of "$repub" "$piece")
   printf '%s\t%s\t%s\t%s\n' "$piece" "$sb" "$sh" "$sr" >>"$out/status.tsv"
-  LC_ALL=C comm -13 <(norm_log "$base/build/logs/$piece.log") <(norm_log "$head/build/logs/$piece.log") |
+  missing_from <(norm_log "$base/build/logs/$piece.log") <(norm_log "$head/build/logs/$piece.log") |
     sed "s|^|$piece\t|" >>"$out/log-new.tsv"
-  LC_ALL=C comm -23 <(norm_log "$base/build/logs/$piece.log") <(norm_log "$head/build/logs/$piece.log") |
+  missing_from <(norm_log "$head/build/logs/$piece.log") <(norm_log "$base/build/logs/$piece.log") |
     sed "s|^|$piece\t|" >>"$out/log-gone.tsv"
-  [[ $sh == ok ]] || continue
+  [[ $sh == ok ]] || return 0
   rm --recursive --force -- "$tmp/b" "$tmp/h" "$tmp/r"
   expand "$head/dist/ftp/$piece" "$tmp/h"
   if grep --recursive --quiet --fixed-strings --include='*.ly' --include='*.ily' \
@@ -109,9 +113,9 @@ while IFS= read -r piece; do
   fi
   if [[ $sb == ok ]]; then
     expand "$base/dist/ftp/$piece" "$tmp/b"
-    LC_ALL=C comm -23 <(listing "$tmp/b" '*') <(listing "$tmp/h" '*') |
+    missing_from <(listing "$tmp/h" '*') <(listing "$tmp/b" '*') |
       sed "s|^|$piece\t|; s|\$|\tonly-base|" >>"$out/files.tsv"
-    LC_ALL=C comm -13 <(listing "$tmp/b" '*') <(listing "$tmp/h" '*') |
+    missing_from <(listing "$tmp/b" '*') <(listing "$tmp/h" '*') |
       sed "s|^|$piece\t|; s|\$|\tonly-head|" >>"$out/files.tsv"
   fi
   while IFS= read -r pdf; do
@@ -143,7 +147,7 @@ while IFS= read -r piece; do
     printf '%s\t\t%s\n' "$piece" "status-$sr" >>"$out/repub.tsv"
     [[ ! -f $repub/build/logs/$piece.log ]] ||
       cp -- "$repub/build/logs/$piece.log" "$out/diffs/${piece//\//_}__repub.log"
-    continue
+    return 0
   fi
   expand "$repub/dist/ftp/$piece" "$tmp/r"
   while IFS= read -r pdf; do
@@ -163,4 +167,9 @@ while IFS= read -r piece; do
           >"$out/diffs/${piece//\//_}__${pdf//\//_}.repub.diff" || true
     fi
   done < <(listing "$tmp/h" '*.pdf')
+}
+
+while IFS= read -r piece; do
+  compare_piece "$piece" 2>"$tmp/errors"
+  [[ ! -s $tmp/errors ]] || sed "s|^|$piece\t|" -- "$tmp/errors" >>"$out/errors.tsv"
 done <"$tmp/pieces"

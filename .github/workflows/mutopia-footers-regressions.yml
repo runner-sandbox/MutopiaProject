@@ -95,11 +95,13 @@ jobs:
           name: report-${{ matrix.shard }}
           path: report
       - uses: actions/upload-artifact@main
+        if: always()
         with:
           name: base-shard-${{ matrix.shard }}
           path: _base/build/shard.tar
           retention-days: 3
       - uses: actions/upload-artifact@main
+        if: always()
         with:
           name: head-shard-${{ matrix.shard }}
           path: build/shard.tar
