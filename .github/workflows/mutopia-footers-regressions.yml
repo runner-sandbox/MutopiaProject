@@ -18,7 +18,7 @@ defaults:
     shell: bash
 env:
   BASE: 3ab71669658c6f9bd1cc51f4caec9d8bc259b68b
-  HEAD: dc3bef3eb6e81f7d92fd2dd34b159e0c9b8d1643
+  HEAD: 6c02a55387f91d9f0ef5c59feb1791c021cc7932
 jobs:
   shard:
     strategy:
@@ -71,7 +71,7 @@ jobs:
           done < <(find build/meta -name '*.scm' | LC_ALL=C sort)
           sed --in-place \
             --expression='s/ --include="\$catalog" \\$/ \\/' \
-            --expression='/--define-default=include-settings=\(footer\|composers\)\.ily/d' \
+            --expression='/--define-default=include-settings="\$catalog\/\(footer\|composers\)\.ily"/d' \
             _repub/build-aux/engrave-piece.sh
           if grep --line-number -- '--define-default=include-settings=\|--include="\$catalog"' _repub/build-aux/engrave-piece.sh; then
             echo 'engrave-piece.sh still includes the catalog' >&2
