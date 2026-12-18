@@ -17,8 +17,8 @@ defaults:
   run:
     shell: bash
 env:
-  BASE: f771347286802585127b7b49ea09a737535c32d7
-  HEAD: fc97074025528bd864aed5549bde23889d49d415
+  BASE: 3ab71669658c6f9bd1cc51f4caec9d8bc259b68b
+  HEAD: dc3bef3eb6e81f7d92fd2dd34b159e0c9b8d1643
 jobs:
   shard:
     strategy:
@@ -32,9 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@main
         with:
+          repository: MutopiaProject/MutopiaProject
           ref: ${{ env.HEAD }}
       - uses: actions/checkout@main
         with:
+          repository: MutopiaProject/MutopiaProject
           ref: ${{ env.BASE }}
           path: _base
       - uses: actions/checkout@main
@@ -44,17 +46,6 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - run: sudo apt-get update --quiet && sudo apt-get install --yes --no-install-recommends poppler-utils
-      # Outputs of the deployment of HEAD on master, with the paths of
-      # pages.yml
-      - uses: actions/cache/restore@main
-        with:
-          path: |
-            build/stamps
-            build/meta
-            build/logs
-            build/ly
-            dist/ftp
-          key: pieces-${{ matrix.shard }}-of-16-${{ env.HEAD }}
       - name: Build HEAD
         run: nix develop --command bash -c 'make prune && make --jobs="$(nproc)" pack'
       - name: Build BASE
@@ -117,6 +108,7 @@ jobs:
     steps:
       - uses: actions/checkout@main
         with:
+          repository: MutopiaProject/MutopiaProject
           ref: ${{ matrix.commit == 'base' && env.BASE || env.HEAD }}
       - uses: cachix/install-nix-action@master
         with:

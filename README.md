@@ -8,12 +8,11 @@ its header fields, on 16 `ubuntu-latest` shards, then the website and the
 books of the head.  Each shard also compiles the published sources of
 the head without the catalog, which should print the same footers.
 
-- `.github/workflows/mutopia-footers-regressions.yml` builds HEAD from the
-  caches that `pages.yml` saved when HEAD was deployed on `master`, so
-  push HEAD to `master` first and wait for the deployment.  The base comes
-  from the `base-shard-*` artifacts of run `BASE_RUN`, which are kept for
-  3 days; to build the base again, check it out into `_base` and run
-  `make pack` there, as commit 16d6b62 does.
+- `.github/workflows/mutopia-footers-regressions.yml` checks out BASE and
+  HEAD from MutopiaProject/MutopiaProject, so both must be pushed there,
+  and builds each of them in full on every shard.  Earlier versions built
+  HEAD from the caches that `pages.yml` saved when HEAD was deployed on
+  `master`, or took the base from the shard artifacts of an earlier run.
 - `compare-shard.sh BASE HEAD REPUB OUT` writes the reports that its
   header lists: statuses, new and gone log lines, output files, page
   counts, PDFs whose words of some page differ outside the footer zones,
