@@ -5,13 +5,10 @@
 # HEAD, its last commit, then the published sources of HEAD engraved
 # without the catalog, which should print the same footers.  Each shard
 # compares the three builds of its pieces with compare-shard.sh, and the
-# site job builds the website and the books of HEAD.  The pieces and the
-# website of BASE come from the artifacts of run BASE_RUN, which built
-# them.
+# site jobs build the website and the books of both commits.
 name: mutopia-footers-regressions
 on: push
 permissions:
-  actions: read
   contents: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,9 +17,8 @@ defaults:
   run:
     shell: bash
 env:
-  BASE: 963bbb3ab8d8c1635cca98af802c6b020ee5824c
-  BASE_RUN: 50174438974
-  HEAD: 4dac44d56ac0b1a7ed33fb2eb4b2fc586f867464
+  BASE: f771347286802585127b7b49ea09a737535c32d7
+  HEAD: fc97074025528bd864aed5549bde23889d49d415
 jobs:
   shard:
     strategy:
@@ -37,6 +33,10 @@ jobs:
       - uses: actions/checkout@main
         with:
           ref: ${{ env.HEAD }}
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ env.BASE }}
+          path: _base
       - uses: actions/checkout@main
         with:
           path: _session
@@ -57,14 +57,8 @@ jobs:
           key: pieces-${{ matrix.shard }}-of-16-${{ env.HEAD }}
       - name: Build HEAD
         run: nix develop --command bash -c 'make prune && make --jobs="$(nproc)" pack'
-      - uses: actions/download-artifact@main
-        with:
-          name: base-shard-${{ matrix.shard }}
-          path: _base-shard
-          run-id: ${{ env.BASE_RUN }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Unpack BASE
-        run: mkdir _base && tar --extract --file=_base-shard/shard.tar --directory=_base
+      - name: Build BASE
+        run: nix develop --command bash -c 'cd _base && make --jobs="$(nproc)" pack'
       # Published sources of the pieces of HEAD over its tree, compiled
       # with the options of engrave-piece.sh but without the catalog
       - name: Build the published sources of HEAD
@@ -103,6 +97,12 @@ jobs:
       - uses: actions/upload-artifact@main
         if: always()
         with:
+          name: base-shard-${{ matrix.shard }}
+          path: _base/build/shard.tar
+          retention-days: 3
+      - uses: actions/upload-artifact@main
+        if: always()
+        with:
           name: head-shard-${{ matrix.shard }}
           path: build/shard.tar
           retention-days: 3
@@ -111,7 +111,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        commit: [head]
+        commit: [base, head]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
