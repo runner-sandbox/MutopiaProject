@@ -3021,7 +3021,6 @@ links = \relative c{
     } \\ {
       \oben \tieDown
       \set fingeringOrientations = #'(left)
-      #(Finger -1 .2 #t)
       <f'%N
       -1%F
       as%N
