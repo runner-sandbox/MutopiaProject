@@ -18,7 +18,7 @@ defaults:
     shell: bash
 env:
   BASE: cec11437c8eaae7c19e3fbf471107d84a7bf7091
-  HEAD: 707bd7e938c2c61951924db4c935c86a77012e97
+  HEAD: 25d97525292414cea8c0d976d14ff7feb44ecfba
 jobs:
   shard:
     strategy:
