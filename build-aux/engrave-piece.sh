@@ -34,8 +34,10 @@
 # website use these fields, unless a file of the piece refers to the
 # field, as in title = \mutopiatitle.  Each line mutopiacomposer = "KEY"
 # whose name a score took from the catalog becomes composer = "NAME", so
-# that the source compiles without the catalog.  The piece fails when the
-# catalog lacks such a key, or when no file has such a line for it.
+# that the source compiles without the catalog.  The piece fails when a
+# file of the piece sets mutopiacomposer to a key that the catalog lacks,
+# even if the piece sets composer, or when no file has a line of this
+# form for a key whose name a score took.
 #
 # It then writes the metadata of the piece to META and the messages of
 # LilyPond to LOG.  The metadata is an association list for Guile's read,
@@ -324,6 +326,24 @@ if ((${#scores[@]} == 0)); then
   status=failed
 elif [[ -n $duplicates ]]; then
   printf 'scores with the same name: %s\n' "${duplicates//$'\n'/ }" >>"$log"
+  status=failed
+fi
+
+# Keys that the files of the piece set mutopiacomposer to, outside a
+# comment, that catalog/composers.scm lacks.  Every such key must be in
+# the catalog, even in a piece that sets composer and so takes no name
+# from it.
+mapfile -t unknown < <(
+  {
+    grep --recursive --no-filename --only-matching --extended-regexp \
+      --include='*.ly' --include='*.ily' --include='*.lyi' --exclude='.*' -- \
+      '^([^%]*[{[:space:]])?mutopiacomposer[[:space:]]*=[[:space:]]*"[^"]*"' "$dir" || true
+  } | sed --regexp-extended 's/.*"([^"]*)"$/\1/' | LC_ALL=C sort --unique |
+    LC_ALL=C comm -23 - <(guile --no-auto-compile -l "$catalog/schema.scm" -l "$catalog/composers.scm" -c \
+      '(for-each (lambda (entry) (display (car entry)) (newline)) (composer-entries))' | LC_ALL=C sort)
+)
+if ((${#unknown[@]} > 0)); then
+  printf 'mutopiacomposer = "%s": catalog/composers.scm has no such key\n' "${unknown[@]}" >>"$log"
   status=failed
 fi
 
