@@ -72,6 +72,15 @@ the head without the catalog, which should print the same footers.
   of 106 pieces change their page count, and the books keep theirs, with
   one footer for each piece.  #1204 then changed only in three comments
   of `build-aux/engrave-piece.sh`, to 6cd83f19c.
+- 50744272742 (`2014a70`): base cf4e44275, the head of #1209, and head
+  a3fc6712c, #1219, which removes the `lastupdated` fields.  Shard 1
+  failed on a download from cache.nixos.org and passed when run again.
+  Statuses are the same (1,838 engrave, 290 fail).  Of the 9,182 files
+  of the build, only the published sources of the 674 changed pieces
+  that engrave differ, but for the A4 PDFs of `MozartWA/KV250/kv250`,
+  where a line ends 0.01 pt apart in the two builds.  The logs of
+  `BachJS/BWV828/4-Partita`, whose PDFs are the same, report one rest
+  collision in place of another.
 
 ## Notes
 
