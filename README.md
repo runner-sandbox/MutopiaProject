@@ -37,6 +37,32 @@ the head without the catalog, which should print the same footers.
   differ in bytes only.  The MIDI files of `TchaikovskyPI/O35/tchai_op35`
   gain the title as the name of the sequence.  The books are the same as
   in the first run.
+- Later runs compared each revision of #1204 during its review, each on
+  the base of its time, and all succeeded but one:
+  - 50236559125 (`31b3371`), the review fixes against the rewritten
+    manual-wiki branch.
+  - 50286541528 (`cd08464`) failed in "Build the published sources of
+    HEAD" on most shards, as the step stripped the catalog options by
+    their bare names; 50329994514 (`758b77f`) strips them by their full
+    paths.
+  - 50337308045, 50388255336, 50427321299, 50457094646, 50461237391,
+    50485405862, 50511788390, 50540371601, 50546057915, and 50569949044,
+    one for each revision that the commit subjects of this branch name.
+- 50578764898 (`9ea68a8`): base fb3031c83, the head of #1194, and head
+  82d0652e9, the run that the Testing section of #1204 reports.  1,814
+  pieces engrave at both, 291 fail at both, 23 engrave only at the head,
+  and none fails only at the head.  The republish table is empty, the
+  MIDI files differ only in `TchaikovskyPI/O35/tchai_op35`, 111 PDFs of
+  101 pieces change their page count, and the books keep theirs, with
+  one footer for each piece.
+- #1204 ended at 28334d944, on the same base.  Since 82d0652e9 it
+  changed only in documentation, comments, and commit messages, the
+  README of `LullyJB/LWV43/lwv43`, two taglines of pieces that fail at
+  both, the date of `SatieE/Gnossienne/no_2`, and the check of the score
+  files that a book reads, which is made for each book.  The 15 pieces
+  that engrave with several `\book` blocks in a score file, engraved
+  locally at 82d0652e9 and at the end, keep their published sources and
+  metadata.
 
 ## Notes
 
