@@ -298,15 +298,17 @@ pages.
 @node Deployment
 @section Deployment
 
-On every push to master, CI splits the pieces over 16 jobs by a hash of
-their paths, as @samp{make SHARD=@var{k}/16} does.  Each job keeps the
-stamps, the metadata, the logs, the engraved pieces, and the copies that
-LilyPond compiled of its share in a cache, so that it engraves only the
-pieces that changed, removes the outputs of deleted pieces with
-@samp{make prune}, and passes its output on with @samp{make pack}.  One
-more job runs @samp{make unpack} on the outputs of all of them, then
-@samp{make site}, which engraves the books as well, @samp{make summary},
-and @samp{make --keep-going check}, whose failures do not stop the
-deployment, and a last job deploys @file{dist/} to GitHub Pages.  The
-source of GitHub Pages in the settings of the repository is GitHub
-Actions.
+On every pull request and every push to master, CI splits the pieces
+over 16 jobs by a hash of their paths, as @samp{make SHARD=@var{k}/16}
+does.  Each job keeps the stamps, the metadata, the logs, the engraved
+pieces, and the copies that LilyPond compiled of its share in a cache,
+so that it engraves only the pieces that changed, removes the outputs of
+deleted pieces with @samp{make prune}, and passes its output on with
+@samp{make pack}.  A pull request starts from the cache of master and
+saves none.  One more job runs @samp{make unpack} on the outputs of all
+of them, then @samp{make site}, which engraves the books as well,
+@samp{make summary}, and @samp{make --keep-going check}, and the run
+fails if a check fails.  On master, a last job then deploys @file{dist/}
+to GitHub Pages.  The job @code{result} passes only when every other job
+of the build passed, for branch protection to require.  The source of
+GitHub Pages in the settings of the repository is GitHub Actions.
