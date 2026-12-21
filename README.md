@@ -55,7 +55,7 @@ the head without the catalog, which should print the same footers.
   MIDI files differ only in `TchaikovskyPI/O35/tchai_op35`, 111 PDFs of
   101 pieces change their page count, and the books keep theirs, with
   one footer for each piece.
-- #1204 ended at 28334d944, on the same base.  Since 82d0652e9 it
+- #1204 reached 28334d944 on the same base.  Since 82d0652e9 it
   changed only in documentation, comments, and commit messages, the
   README of `LullyJB/LWV43/lwv43`, two taglines of pieces that fail at
   both, the date of `SatieE/Gnossienne/no_2`, and the check of the score
@@ -63,6 +63,15 @@ the head without the catalog, which should print the same footers.
   that engrave with several `\book` blocks in a score file, engraved
   locally at 82d0652e9 and at the end, keep their published sources and
   metadata.
+- 50699718339 (`0bedb64`): base f7393dde0, the head of #1194 rebased
+  onto master ced93cfb1, and head 1d5579b16, #1204 rebased onto it, the
+  run that the Testing section of #1204 reports.  All jobs succeeded.
+  1,815 pieces engrave at both, 290 fail at both, 23 engrave only at the
+  head, and none fails only at the head.  The republish table is empty,
+  the MIDI files differ only in `TchaikovskyPI/O35/tchai_op35`, 120 PDFs
+  of 106 pieces change their page count, and the books keep theirs, with
+  one footer for each piece.  #1204 then changed only in three comments
+  of `build-aux/engrave-piece.sh`, to 6cd83f19c.
 
 ## Notes
 
@@ -75,3 +84,6 @@ the head without the catalog, which should print the same footers.
   `FILENAME == ARGV[1]`, which also holds for an empty first file, where
   `NR == FNR` does not.
 - pdftotext prints the bullet of the footer as `·` in some fonts.
+- `footers.tsv` reads only the bottom 72 pt of each page, so it shows no
+  footer for landscape pages or footers placed higher, such as those of
+  `MontePd`; engravings of those pieces show complete footers.
