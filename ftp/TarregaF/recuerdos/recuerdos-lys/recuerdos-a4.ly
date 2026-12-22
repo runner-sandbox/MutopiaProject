@@ -47,7 +47,6 @@ padMarkup = #(define-music-function (padding) (number?)
   source = "Orfeo Tracio Edition"
   style = "Romantic"
   maintainer = "Stewart Holmes"
-  lastupdated = "2006-08-21"
 
   dedication = "Hommage à l'éminent artiste Alfred Cottin"
   title = "Recuerdos de la Alhambra"
