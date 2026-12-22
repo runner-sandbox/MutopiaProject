@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: 0BSD OR CC0-1.0
+#
+# MutopiaProject/MutopiaProject#1204, and #1204 with #1209 and #1219, each
+# merged into strict-ci, the head of the stack that ends in #1221, and
+# checked as the strict pages.yml and check.yml of that stack check a pull
+# request: 16 jobs engrave a shard each, one job builds the website and
+# runs make --keep-going check, nix flake check runs on GNU/Linux and
+# Darwin, and the piece command builds the pieces that differ from
+# strict-ci in the Nix sandbox.  The merge commits are ancestors of this
+# branch; FOOTERS and STACK name them.
+name: mutopia-footers-strict-ci
+on:
+  push:
+    paths-ignore:
+      - README.md
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  STRICT_CI: aad495bf8333e61f846a062faa929cd8b1bfc649
+  FOOTERS: 1fe8cbe3a85d81f2af161f8961b52d3789545ea0
+  STACK: 63b86d2e94b65c6be75dff09f9eff895c82f45dd
+jobs:
+  pieces:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [footers, stack]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SHARD: ${{ matrix.shard }}/16
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ matrix.tree == 'footers' && env.FOOTERS || env.STACK }}
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix develop --command make prune
+      - run: nix develop --command make --jobs="$(nproc)" pack
+      - uses: actions/upload-artifact@main
+        with:
+          name: shard-${{ matrix.tree }}-${{ matrix.shard }}
+          path: build/shard.tar
+          retention-days: 7
+  site:
+    needs: pieces
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [footers, stack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ matrix.tree == 'footers' && env.FOOTERS || env.STACK }}
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@main
+        with:
+          pattern: shard-${{ matrix.tree }}-*
+          path: shards
+      - run: nix develop --command make unpack SHARDS='shards/*/shard.tar'
+      - run: nix develop --command make site SITE_URL=https://example.invalid SITE_PATH=/
+      - run: nix develop --command make summary | tee summary.txt >>"$GITHUB_STEP_SUMMARY"
+      - name: Check that every piece engraved
+        run: nix develop --command make --keep-going check 2>&1 | tee check.log
+      - if: always()
+        run: tar --create --file=logs.tar --ignore-failed-read summary.txt check.log build/logs build/meta
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: logs-${{ matrix.tree }}
+          path: logs.tar
+          retention-days: 7
+  flake:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [footers, stack]
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ matrix.tree == 'footers' && env.FOOTERS || env.STACK }}
+      - uses: wimpysworld/nothing-but-nix@main
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix flake check --print-build-logs 2>&1 | tee flake-check.log
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: flake-${{ matrix.tree }}-${{ matrix.os }}
+          path: flake-check.log
+          retention-days: 7
+  piece:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [footers, stack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ matrix.tree == 'footers' && env.FOOTERS || env.STACK }}
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@master
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: sandbox = true
+      - run: nix run .#piece -- build --changed "$STRICT_CI" 2>&1 | tee piece.log
+      - if: always()
+        uses: actions/upload-artifact@main
+        with:
+          name: piece-${{ matrix.tree }}
+          path: piece.log
+          retention-days: 7
