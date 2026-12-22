@@ -1,30 +1,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%% Utility markups
 %%%
-%%% Guile does not deal with accented letter
+%%% Guile 2 and later upcase accented letters themselves
 #(use-modules (ice-9 regex))
 #(define-public (string-upper-case str)
-   (define (replace-char str from to)
-     (regexp-substitute/global #f from str 'pre to 'post))
-   (define (replace-chars str replacements)
-     (if (null? replacements)
-         str
-         (replace-chars (replace-char str (caar replacements) (cdar replacements))
-                        (cdr replacements))))
-   (string-upcase (replace-chars str '(("é" . "É")
-                                       ("è" . "È")
-                                       ("ê" . "Ê")
-                                       ("ë" . "Ë")
-                                       ("ê" . "Ê")
-                                       ("à" . "À")
-                                       ("î" . "Î")
-                                       ("ï" . "Ï")
-                                       ("ô" . "Ô")
-                                       ("ù" . "Ù")
-                                       ("ü" . "Ü")
-                                       ("û" . "Û")
-                                       ("ç" . "Ç")
-                                       ("œ" . "Œ")))))
+   (string-upcase str))
 
 
 %%;; Poor man's caps
