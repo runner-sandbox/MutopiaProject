@@ -18,12 +18,8 @@
   maintainerEmail = "mutopia@chubb.wattle.id.au"
   lastupdated = "2005-01-11"
 
-  footer = "Mutopia-2005/01/18-96"
-  tagline = \markup \column {
-    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
-    \line { "It has been typeset and placed in the public domain by" \concat { \fromproperty #'header:maintainer "." } }
-    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
-  }
+  publishDate = "2005-01-18"
+  mutopiaId = "96"
 }
 
 % $Id: TrustAndObey.ly,v 1.7 2005/01/11 10:03:22 peterc Exp $

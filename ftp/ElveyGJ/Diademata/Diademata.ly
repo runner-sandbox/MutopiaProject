@@ -16,13 +16,8 @@
   maintainerEmail = "mutopia@chubb.wattle.id.au"
   lastupdated = "2005-01-09"
 
-  footer = "Mutopia-2005/01/18-524"
-  tagline = \markup \center-column {
-    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
-    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
-    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
-  }
-
+  publishDate = "2005-01-18"
+  mutopiaId = "524"
 }
 \version "2.26.0"
 

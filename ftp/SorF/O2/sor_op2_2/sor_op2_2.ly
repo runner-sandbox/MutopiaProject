@@ -37,14 +37,8 @@ Mark Van den Borre <mark@markvdb.be>
   composer =	"Fernando Sor"
   enteredby	= "Mark Van den Borre"
   license = "CC-BY-SA-4.0"
-  footer = "Mutopia-2004/12/27-514"
-  tagline = \markup \center-column {
-    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
-    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © " \fromproperty #'header:maintainer " 2004." }
-    "This work is licensed under the Creative Commons Attribution-ShareAlike License."
-    \line { "To view a copy of that license visit" "http://creativecommons.org/licenses/by-sa/2.0/" }
-    "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
-  }
+  publishDate = "2004-12-27"
+  mutopiaId = "514"
 }
 
 % MACRO for hiding tuplet brackets

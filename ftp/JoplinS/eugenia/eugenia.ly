@@ -32,12 +32,8 @@ rpt = { bes16 c cis d~d f, fis g~g bes c d~d }
   maintainerEmail = "jsfelix (at) gmail.com"
   lastupdated = "2004-11-15"
 
-  footer = "Mutopia-2004/11/15-496"
-  tagline = \markup \center-column {
-    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
-    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
-    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
-  }
+  publishDate = "2004-11-15"
+  mutopiaId = "496"
 }
 
 \score

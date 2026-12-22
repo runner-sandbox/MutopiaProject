@@ -24,12 +24,8 @@
   meter = "Andante con molto esspressione"
 
 
-  footer = "Mutopia-2005/01/07-516"
-  tagline = \markup \center-column {
-    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
-    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
-    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
-  }
+  publishDate = "2005-01-07"
+  mutopiaId = "516"
 }
 
 % Other information:

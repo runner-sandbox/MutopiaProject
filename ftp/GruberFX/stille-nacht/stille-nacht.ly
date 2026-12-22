@@ -15,14 +15,8 @@
   maintainerEmail = "kunilkuda@gmail.com"
   lastupdated = "2005-01-21"
 
-  footer = "Mutopia-2005/01/21-521"
-  tagline = \markup \center-column {
-    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
-    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © The Mutopia Project & " \fromproperty #'header:maintainer " 2004." }
-    "This work is licensed under the Creative Commons Attribution-ShareAlike License."
-    \line { "To view a copy of that license visit" "http://creativecommons.org/licenses/by-sa/2.0/" }
-    "or write to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA."
-  }
+  publishDate = "2005-01-21"
+  mutopiaId = "521"
 }
 
 melody = \relative c'' {

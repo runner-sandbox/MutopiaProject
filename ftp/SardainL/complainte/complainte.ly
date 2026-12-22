@@ -7,7 +7,6 @@
   subtitle = "pour Clarinette en La et Piano"
   composer = "L. Sardain"
   opus = ""
-  tagline = "Public Domain"
   mutopiacomposer = "SardainL"
   mutopiainstrument = "Clarinet, Piano"
   date = "1999"
@@ -18,12 +17,8 @@
   maintainerEmail = "ludovicsardain@hotmail.com"
   lastupdated = "2005-02-25"
 
-  footer = "Mutopia-2005/02/25-507"
-  tagline = \markup \center-column {
-    \line { \fromproperty #'header:footer "This music is part of the Mutopia project:" "http://www.MutopiaProject.org/" }
-    \concat { "It has been typeset and placed in the public domain by " \fromproperty #'header:maintainer "." }
-    \concat { "Unrestricted modification and redistribution is permitted and encouraged" \char ##x2014 "copy this music and share it!" }
-  }
+  publishDate = "2005-02-25"
+  mutopiaId = "507"
 }
 
 clarinette =  \relative do' {
