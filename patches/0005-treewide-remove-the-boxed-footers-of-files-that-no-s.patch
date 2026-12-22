@@ -1,0 +1,146 @@
+From 6bf55c04c5d19b42c75896430dfc895c7ae13e29 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 22 Dec 2026 04:58:35 -0800
+Subject: [PATCH 5/8] treewide: remove the boxed footers of files that no score
+ uses
+
+The boxed footers of 10 files that no score file is or includes, which
+the build prints no footer for, go as in the score files, so that the
+files print the generated footer if a later score file uses them:
+giulio-cesare-header.ly of HandelGF/HWV17/giulio-cesare, and the parts
+and the score of the first movement of MozartWA/KV299/Mozart-Concerto in
+its allegro directory.
+---
+ .../giulio-cesare/giulio-cesare-lys/giulio-cesare-header.ly      | 1 -
+ .../Mozart-Concerto/Mozart-Concerto-lys/allegro/DirectorScore.ly | 1 -
+ .../KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/basso.ly   | 1 -
+ .../KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/cello.ly   | 1 -
+ .../KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/corni.ly   | 1 -
+ .../Mozart-Concerto-lys/allegro/flauto-allegro.ly                | 1 -
+ .../KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/oboi.ly    | 1 -
+ .../KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/viola.ly   | 1 -
+ .../Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoI.ly      | 1 -
+ .../Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoII.ly     | 1 -
+ 10 files changed, 10 deletions(-)
+
+diff --git a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare-header.ly b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare-header.ly
+index 39083bf65..5c97cafa1 100644
+--- a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare-header.ly
++++ b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare-header.ly
+@@ -25,5 +25,4 @@
+   license = "CC-BY-4.0"
+   publishDate = "2006-05-10"
+   mutopiaId = "119"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2006. \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { Licensed under the Creative Commons Attribution 2.5 License, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/by/2.5" http://creativecommons.org/licenses/by/2.5 } } } }
+ }
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/DirectorScore.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/DirectorScore.ly
+index 343b657fc..b0b79f331 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/DirectorScore.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/DirectorScore.ly
+@@ -54,7 +54,6 @@ vl = \markup { \italic "Vcl."}
+   maintainerEmail = "penagos.cesar@gmail.com"
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ 
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/basso.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/basso.ly
+index 24fd4fcc0..4ed2053b8 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/basso.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/basso.ly
+@@ -19,7 +19,6 @@
+   maintainerEmail = "penagos.cesar@gmail.com"
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ 
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/cello.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/cello.ly
+index 9530dfa86..2e56f5189 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/cello.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/cello.ly
+@@ -20,7 +20,6 @@
+   maintainerEmail = "penagos.cesar@gmail.com"
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ violoncelloNotes= \relative c{
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/corni.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/corni.ly
+index 93121b5b7..4e417932e 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/corni.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/corni.ly
+@@ -18,7 +18,6 @@
+ 
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ corniNotes = \relative c'' {
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/flauto-allegro.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/flauto-allegro.ly
+index 20570086b..4caa3304e 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/flauto-allegro.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/flauto-allegro.ly
+@@ -13,7 +13,6 @@
+   maintainer = "César Penagos"
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ 
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/oboi.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/oboi.ly
+index f9c1c06de..01e0d003b 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/oboi.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/oboi.ly
+@@ -17,7 +17,6 @@
+   maintainerEmail = "penagos.cesar@gmail.com"
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ oboiNotes = \relative c''{
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/viola.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/viola.ly
+index fa32fa070..48bf3f651 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/viola.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/viola.ly
+@@ -19,7 +19,6 @@
+ 
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ 
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoI.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoI.ly
+index 3df1c59d1..274ce942f 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoI.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoI.ly
+@@ -20,7 +20,6 @@
+   maintainerEmail = "penagos.cesar@gmail.com"
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ 
+diff --git a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoII.ly b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoII.ly
+index 79eb88e09..7a3294b44 100644
+--- a/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoII.ly
++++ b/ftp/MozartWA/KV299/Mozart-Concerto/Mozart-Concerto-lys/allegro/violinoII.ly
+@@ -20,7 +20,6 @@
+   maintainerEmail = "penagos.cesar@gmail.com"
+   publishDate = "2008-06-01"
+   mutopiaId = "1026"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ 
+-- 
+2.56.1
+

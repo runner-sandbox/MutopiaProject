@@ -1,0 +1,1310 @@
+From 34539dbe66c5aa7a42444e4c2aa269a63e183db3 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Tue, 22 Dec 2026 04:54:03 -0800
+Subject: [PATCH 3/8] treewide: remove the typesetters' own copyright notices
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The copyright notices and license notes that the typesetters of 37
+pieces wrote into their headers or page footers go, so that the
+generated footer alone names the typesetter and the license:
+
+- MontePd: the 29 madrigals of Il primo libro de madrigali a tre voci
+  lose "Copyright © 2014 Aaron Dalton.", the name of the license, and
+  the address that maintainerWeb also gives.
+- MagnenatS/ToHope loses "© Stéphane Magnenat 2007" with the address of
+  the typesetter and a link to version 3.0 of the license.
+- BachJS/BWV971/piano loses its copyright box, which printed the license
+  field with a link to version 3.0, and the source edition with a link
+  to IMSLP, as well as the field copyrightYears and the definition of
+  the link to the license.  The link to the source edition goes to the
+  moreInfo field.
+- HandelGF/HWV17/giulio-cesare loses "Copyright © 2005-2006" with the
+  typesetter in the score, the field longcopyright, which added version
+  2.5 of the license, and the notice with version 2.5 in the four parts.
+  The page footers of common/titling.ily, which no file used and which
+  printed longcopyright, go as well.
+- MehulEN/Symphonie-1 loses the running footer "©2009-Le Concert -
+  1063 / Etienne MEHUL - Symphonie en sol mineur", which its copyright
+  field printed on every page of the parts and the scores under a
+  license field of CC0-1.0, and the page footers that printed it, so
+  that the parts and the scores print the default footer.
+- BuxtehudeD/MembraJesuNostri, BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut, and
+  PurcellH/Z135/JehovaQuamMulti lose "©2009 Martin Straeten" or "©2010
+  Martin Straeten", with the address of the typesetter and version 3.0
+  of the license, from the footer of their title page, which is now
+  empty, and the bookpart of the title page loses tagline = ##f.
+- SittH/O32/Hans_Sitt-100_Etudes_Op32-Book1: the tagline of cover.ly,
+  which named the license with a link to version 2.5 and the date of
+  the last update, goes, and the header of the cover gets the license,
+  maintainer, publishDate, and mutopiaId fields of the piece, from
+  which the footer is made.
+---
+ ftp/BachJS/BWV971/piano/piano-lys/header.ily  |  5 +--
+ .../MembraJesuNostri-lys/titling.ily          | 11 +-----
+ .../BuxWV4_AllesWasIhrTut-lys/titling.ily     | 11 +-----
+ .../giulio-cesare-lys/common/titling.ily      | 35 -------------------
+ .../giulio-cesare-lys/giulio-cesare.ly        |  6 ----
+ .../parts/giulio-cesare-reduction.ly          |  5 ---
+ .../giulio-cesare-lys/parts/viola.ly          |  4 ---
+ .../giulio-cesare-lys/parts/violini.ly        |  4 ---
+ .../giulio-cesare-lys/parts/violino3.ly       |  4 ---
+ ftp/MagnenatS/ToHope/ToHope.ly                |  8 -----
+ .../Symphonie-1/Symphonie-1-lys/Alto.ly       |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Basson1.ly    |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Basson2.ly    |  2 --
+ .../Symphonie-1-lys/Clarinette1.ly            |  2 --
+ .../Symphonie-1-lys/Clarinette2.ly            |  2 --
+ .../Symphonie-1-lys/Contrebasse.ly            |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Cor1.ly       |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Cor2.ly       |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Flute1.ly     |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Flute2.ly     |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Global.ily    |  6 ----
+ .../Symphonie-1/Symphonie-1-lys/Hautbois1.ly  |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Hautbois2.ly  |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Score-1.ly    | 21 -----------
+ .../Symphonie-1/Symphonie-1-lys/Score-2.ly    | 21 -----------
+ .../Symphonie-1/Symphonie-1-lys/Score-3.ly    | 21 -----------
+ .../Symphonie-1/Symphonie-1-lys/Score-4.ly    | 14 --------
+ .../Symphonie-1/Symphonie-1-lys/Timbales.ly   |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Violon1.ly    |  2 --
+ .../Symphonie-1/Symphonie-1-lys/Violon2.ly    |  2 --
+ .../Symphonie-1-lys/Violoncelle.ly            |  2 --
+ ftp/MontePd/01-3-01/01-3-01.ly                |  5 ---
+ ftp/MontePd/01-3-02/01-3-02.ly                |  5 ---
+ ftp/MontePd/01-3-03/01-3-03.ly                |  5 ---
+ ftp/MontePd/01-3-04/01-3-04.ly                |  5 ---
+ ftp/MontePd/01-3-05/01-3-05.ly                |  5 ---
+ ftp/MontePd/01-3-06/01-3-06.ly                |  5 ---
+ ftp/MontePd/01-3-07/01-3-07.ly                |  5 ---
+ ftp/MontePd/01-3-08/01-3-08.ly                |  5 ---
+ ftp/MontePd/01-3-09/01-3-09.ly                |  5 ---
+ ftp/MontePd/01-3-10/01-3-10.ly                |  5 ---
+ ftp/MontePd/01-3-11/01-3-11.ly                |  5 ---
+ ftp/MontePd/01-3-12/01-3-12.ly                |  5 ---
+ ftp/MontePd/01-3-13/01-3-13.ly                |  5 ---
+ ftp/MontePd/01-3-14/01-3-14.ly                |  5 ---
+ ftp/MontePd/01-3-15/01-3-15.ly                |  5 ---
+ ftp/MontePd/01-3-16/01-3-16.ly                |  5 ---
+ ftp/MontePd/01-3-17/01-3-17.ly                |  5 ---
+ ftp/MontePd/01-3-18/01-3-18.ly                |  5 ---
+ ftp/MontePd/01-3-19/01-3-19.ly                |  5 ---
+ ftp/MontePd/01-3-20/01-3-20.ly                |  5 ---
+ ftp/MontePd/01-3-21/01-3-21.ly                |  5 ---
+ ftp/MontePd/01-3-22/01-3-22.ly                |  5 ---
+ ftp/MontePd/01-3-23/01-3-23.ly                |  5 ---
+ ftp/MontePd/01-3-24/01-3-24.ly                |  5 ---
+ ftp/MontePd/01-3-25/01-3-25.ly                |  5 ---
+ ftp/MontePd/01-3-26/01-3-26.ly                |  5 ---
+ ftp/MontePd/01-3-27/01-3-27.ly                |  5 ---
+ ftp/MontePd/01-3-28/01-3-28.ly                |  5 ---
+ ftp/MontePd/01-3-29/01-3-29.ly                |  5 ---
+ .../JehovaQuamMulti-lys/titling.ily           | 11 +-----
+ .../cover.ly                                  |  5 ++-
+ 62 files changed, 8 insertions(+), 361 deletions(-)
+
+diff --git a/ftp/BachJS/BWV971/piano/piano-lys/header.ily b/ftp/BachJS/BWV971/piano/piano-lys/header.ily
+index dbedcc509..d976889ef 100644
+--- a/ftp/BachJS/BWV971/piano/piano-lys/header.ily
++++ b/ftp/BachJS/BWV971/piano/piano-lys/header.ily
+@@ -11,12 +11,9 @@
+   maintainerEmail = "horndude77@gmail.com"
+   maintainerWeb = "https://github.com/horndude77/open-scores"
+   source = "Leipzig: Breitkopf & Härtel, 1853. Plate B.W. III."
+-  #(define sourceUrl "http://imslp.org/wiki/Italienisches_Konzert,_BWV_971_(Bach,_Johann_Sebastian)")
++  moreInfo = "The source edition is at http://imslp.org/wiki/Italienisches_Konzert,_BWV_971_(Bach,_Johann_Sebastian)"
+   #(define lilypondUrl "http://www.lilypond.org/")
+-  copyrightYears = "2011-2012"
+-  #(define licenseUrl "http://creativecommons.org/licenses/by-sa/3.0")
+   license = "CC-BY-SA-4.0"
+-  copyright = \markup { \rounded-box \pad-markup #0.5 \center-column { \line { \with-url #licenseUrl \license } \line {Source Edition: \with-url #sourceUrl \source} } }
+ 
+   % Extra Mutopia Information
+   mutopiacomposer = "BachJS"
+diff --git a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/titling.ily b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/titling.ily
+index 096b15f68..06c66222d 100644
+--- a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/titling.ily
++++ b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/titling.ily
+@@ -11,19 +11,10 @@
+     title=##f
+     subtitle=##f
+     composer =##f
+-    tagline = ##f
+   } %header
+ 
+   \paper{
+-    oddFooterMarkup = \markup {
+-      \on-the-fly #first-page
+-      \fill-line {
+-        \fontsize #2 \override #'(baseline-skip . 3) {
+-          \column { "©2009 Martin Straeten"  "martin.straeten@gmx.de" \vspace #4 }
+-          { "Creative Commons Attribution-ShareAlike 3.0" }
+-        }
+-      }
+-    }
++    oddFooterMarkup = \markup \null
+   } %paper
+ 
+   %titling
+diff --git a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/titling.ily b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/titling.ily
+index c7522ed70..8d735dc39 100644
+--- a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/titling.ily
++++ b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/titling.ily
+@@ -3,19 +3,10 @@
+     title=##f
+     subtitle=##f
+     composer =##f
+-    tagline = ##f
+   } %header
+ 
+   \paper{
+-    oddFooterMarkup = \markup {
+-      \if \on-first-page
+-      \fill-line {
+-        \fontsize #2 \override #'(baseline-skip . 3) {
+-          \column { "©2009 Martin Straeten"  "martin.straeten@gmx.de" \combine \null \vspace #4 }
+-          { "Creative Commons Attribution-ShareAlike 3.0" }
+-        }
+-      }
+-    }
++    oddFooterMarkup = \markup \null
+   } %paper
+ 
+   %titling
+diff --git a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/common/titling.ily b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/common/titling.ily
+index 22ac5ce40..520610cd8 100644
+--- a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/common/titling.ily
++++ b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/common/titling.ily
+@@ -88,38 +88,3 @@ operaEvenHeaderMarkup = \markup \fill-line {
+   \fromproperty #'page:page-number-string
+   " "
+ }
+-
+-operaOddFooterMarkup = \markup {
+-  \column {
+-    \fill-line {
+-
+-      % put copyright only on pagenr. 1
+-      \on-the-fly #(lambda (layout props arg)
+-                     (if (= 1 (chain-assoc-get 'page:page-number props   -1))
+-                         (interpret-markup layout props arg)
+-                         empty-stencil))
+-      \fromproperty #'header:longcopyright
+-    }
+-    \fill-line {
+-      % put tagline only on last page
+-      \on-the-fly #(lambda (layout props arg)
+-                     (if (chain-assoc-get 'page:last?  props #f)
+-                         (interpret-markup layout props arg)
+-                         empty-stencil))
+-      \fromproperty #'header:tagline
+-    }
+-  }
+-}
+-
+-operaEvenFooterMarkup = \markup {
+-  \column {
+-    \fill-line {
+-      % put tagline only on last page
+-      \on-the-fly #(lambda (layout props arg)
+-                     (if (chain-assoc-get 'page:last?  props #f)
+-                         (interpret-markup layout props arg)
+-                         empty-stencil))
+-      \fromproperty #'header:tagline
+-    }
+-  }
+-}
+diff --git a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare.ly b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare.ly
+index eb244d08d..e97b9adcf 100644
+--- a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare.ly
++++ b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/giulio-cesare.ly
+@@ -28,12 +28,6 @@
+   license = "CC-BY-4.0"
+   publishDate = "2006-05-10"
+   mutopiaId = "119"
+-
+-  copyright = \markup \line { Copyright © 2005-2006 \maintainer }
+-  longcopyright = \markup \center-column {
+-    \line { \copyright \hspace #-1 . }
+-    \line { Licensed under the Creative Commons Attribution 2.5 License }
+-  }
+ }
+ \includeScore "AAAouverture"
+ \includeScore "AABouverture"
+diff --git a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/giulio-cesare-reduction.ly b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/giulio-cesare-reduction.ly
+index cbb782fff..9bd599646 100644
+--- a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/giulio-cesare-reduction.ly
++++ b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/giulio-cesare-reduction.ly
+@@ -8,11 +8,6 @@
+   license = "CC-BY-4.0"
+   publishDate = "2006-05-10"
+   mutopiaId = "119"
+-
+-  copyright = \markup {
+-    Copyright \maintainer 2005. \hspace #1.0 Licensed
+-    under the Creative Commons Attribution 2.5 License
+-  }
+ }
+ %%$\cesareBaryton
+ %%$\tolomeoBaryton
+diff --git a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/viola.ly b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/viola.ly
+index d71008328..861f65bcc 100644
+--- a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/viola.ly
++++ b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/viola.ly
+@@ -10,10 +10,6 @@
+   mutopiaId = "119"
+ 
+   instrument = "Viola"
+-  copyright = \markup {
+-    Copyright \maintainer 2005. \hspace #1.0 Licensed
+-    under the Creative Commons Attribution 2.5 License
+-  }
+ }
+ 
+ %%%
+diff --git a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violini.ly b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violini.ly
+index 4484cc2f8..82a752401 100644
+--- a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violini.ly
++++ b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violini.ly
+@@ -10,10 +10,6 @@
+   mutopiaId = "119"
+ 
+   instrument = "Violini"
+-  copyright = \markup {
+-    Copyright \maintainer 2005. \hspace #1.0 Licensed
+-    under the Creative Commons Attribution 2.5 License
+-  }
+ }
+ 
+ %%%
+diff --git a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violino3.ly b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violino3.ly
+index 69ff7dbeb..c00a809fb 100644
+--- a/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violino3.ly
++++ b/ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/parts/violino3.ly
+@@ -10,10 +10,6 @@
+   mutopiaId = "119"
+ 
+   instrument = "Violino III"
+-  copyright = \markup {
+-    Copyright \maintainer 2005. \hspace #1.0 Licensed
+-    under the Creative Commons Attribution 2.5 License
+-  }
+ }
+ 
+ %%%
+diff --git a/ftp/MagnenatS/ToHope/ToHope.ly b/ftp/MagnenatS/ToHope/ToHope.ly
+index 201101651..c80ba5e93 100644
+--- a/ftp/MagnenatS/ToHope/ToHope.ly
++++ b/ftp/MagnenatS/ToHope/ToHope.ly
+@@ -4,14 +4,6 @@
+   title = "To hope"
+   poet = "John Keats"
+   composer = "Stéphane Magnenat"
+-  copyright = \markup
+-  {
+-    \center-align
+-    {
+-      \line { "©" \with-url #"http://stephane.magnenat.net" "Stéphane Magnenat" "2007 - stephane" \italic at magnenat \italic dot net }
+-      \small \line { "This creation is released under a " \with-url #"http://creativecommons.org/licenses/by-sa/3.0/" "Creative Commons Attribution-Share Alike 3.0" "license."}
+-    }
+-  }
+   license = "CC-BY-SA-4.0"
+   mutopiacomposer = "MagnenatS"
+   mutopiainstrument = "Voice (SATB)"
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Alto.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Alto.ly
+index 57e8b97a4..04e271f77 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Alto.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Alto.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   %	first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Alto"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Alto"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson1.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson1.ly
+index 5b953c613..b363073b8 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson1.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson1.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Basson 1"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Basson 1"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson2.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson2.ly
+index c8a28c6ed..0fb269066 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson2.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Basson2.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Basson 2"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Basson 2"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette1.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette1.ly
+index 4dc17ebc7..b06aa7905 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette1.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette1.ly
+@@ -19,7 +19,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -27,7 +26,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Clarinette 1 en ut"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Clarinette 1 en ut"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette2.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette2.ly
+index f73dd9daf..125b168ad 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette2.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Clarinette2.ly
+@@ -19,7 +19,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -27,7 +26,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Clarinette 2 en ut"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Clarinette 2 en ut"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Contrebasse.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Contrebasse.ly
+index 6904d2d96..5ec8e6752 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Contrebasse.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Contrebasse.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   %	first-page-number = 2
+ 
+@@ -29,7 +28,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Contrebasse"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Contrebasse"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor1.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor1.ly
+index 29db2fc29..eb02d6651 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor1.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor1.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Cor 1"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Cor 1"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor2.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor2.ly
+index e8936959f..77bea9e01 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor2.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Cor2.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Cor 2"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Cor 2"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute1.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute1.ly
+index 8c3cbb4af..df162e7ff 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute1.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute1.ly
+@@ -19,7 +19,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -27,7 +26,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Flûte 1"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Flûte 1"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute2.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute2.ly
+index 7108ab4b5..76ffd741b 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute2.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Flute2.ly
+@@ -19,7 +19,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -27,7 +26,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Flûte 2"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Flûte 2"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Global.ily b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Global.ily
+index 9cedfe2f5..27eba3dc1 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Global.ily
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Global.ily
+@@ -5,12 +5,6 @@
+ cCompositeur = "Etienne MEHUL"
+ cDatesCompositeur = "(1763-1817)"
+ cTitre = "Symphonie en sol mineur"
+-cRefConcert = "1063"
+-cCopyright = \markup {
+-  \concat {
+-    \char #169  "2009-" \italic {"Le Concert - "} \cRefConcert " / " \cCompositeur " - " \cTitre
+-  }
+-}
+ 
+ %%%% Mouvements
+ %% I	----------------------------------------------------------------------------------
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois1.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois1.ly
+index e1daf2afe..c8a7a7281 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois1.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois1.ly
+@@ -19,7 +19,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -27,7 +26,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Hautbois 1"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Hautbois 1"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois2.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois2.ly
+index eff1df055..f3ae4a4ec 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois2.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Hautbois2.ly
+@@ -19,7 +19,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   % first-page-number = 2
+ }	%% fin paper
+@@ -27,7 +26,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Hautbois 2"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Hautbois 2"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-1.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-1.ly
+index 791437a1b..ab05c5557 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-1.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-1.ly
+@@ -10,26 +10,6 @@
+   bottom-margin = 5\mm
+   obsolete-before-title-space = 5\mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   head-separation = 5\mm
+-  oddFooterMarkup = \markup \column {
+-    \fill-line {
+-      \tiny {
+-        %% imprime le copyright et le titre sur toutes les pages, sauf la dernière
+-        \on-the-fly #(lambda (layout props arg)
+-                       (if (not (chain-assoc-get 'page:last?  props #f))
+-                           (interpret-markup layout props arg)
+-                           empty-stencil))
+-        \fromproperty #'header:copyright
+-      }
+-    }
+-    \fill-line {
+-      %% imprime tagline sur la dernière page
+-      \on-the-fly #(lambda (layout props arg)
+-                     (if (chain-assoc-get 'page:last?  props #f)
+-                         (interpret-markup layout props arg)
+-                         empty-stencil))
+-      \fill-line { \fromproperty #'header:copyright }
+-    }
+-  }
+   ragged-last-bottom = ##f
+   ragged-bottom = ##f
+ }	%%% fin paper
+@@ -39,7 +19,6 @@
+     title = \markup {\fontsize #3 \cTitre}
+     subsubtitle = \markup {\fontsize #3 "I"}
+     composer =	\markup {\fontsize #2 \cCompositeur}
+-    copyright = \cCopyright
+   }	%%% fin header
+ 
+   \score {
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-2.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-2.ly
+index 3dee7c70c..a6d6fa06b 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-2.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-2.ly
+@@ -10,26 +10,6 @@
+   bottom-margin = 5\mm
+   obsolete-before-title-space = 5\mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   head-separation = 5\mm
+-  oddFooterMarkup = \markup \column {
+-    \fill-line {
+-      \tiny {
+-        %% imprime le copyright et le titre sur toutes les pages, sauf la dernière
+-        \on-the-fly #(lambda (layout props arg)
+-                       (if (not (chain-assoc-get 'page:last?  props #f))
+-                           (interpret-markup layout props arg)
+-                           empty-stencil))
+-        \fromproperty #'header:copyright
+-      }
+-    }
+-    \fill-line {
+-      %% imprime tagline sur la dernière page
+-      \on-the-fly #(lambda (layout props arg)
+-                     (if (chain-assoc-get 'page:last?  props #f)
+-                         (interpret-markup layout props arg)
+-                         empty-stencil))
+-      \fill-line { \fromproperty #'header:copyright }
+-    }
+-  }
+   ragged-last-bottom = ##f
+   ragged-bottom = ##f
+   first-page-number = 37
+@@ -40,7 +20,6 @@
+     title = \markup {\fontsize #3 \cTitre}
+     subsubtitle = \markup {\fontsize #3 "II"}
+     composer =	\markup {\fontsize #2 \cCompositeur}
+-    copyright = \cCopyright
+   }	%%% fin header
+ 
+   \score {
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-3.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-3.ly
+index 25ea906a8..1c9c32307 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-3.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-3.ly
+@@ -10,26 +10,6 @@
+   bottom-margin = 5\mm
+   obsolete-before-title-space = 5\mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   head-separation = 5\mm
+-  oddFooterMarkup = \markup \column {
+-    \fill-line {
+-      \tiny {
+-        %% imprime le copyright et le titre sur toutes les pages, sauf la dernière
+-        \on-the-fly #(lambda (layout props arg)
+-                       (if (not (chain-assoc-get 'page:last?  props #f))
+-                           (interpret-markup layout props arg)
+-                           empty-stencil))
+-        \fromproperty #'header:copyright
+-      }
+-    }
+-    \fill-line {
+-      %% imprime tagline sur la dernière page
+-      \on-the-fly #(lambda (layout props arg)
+-                     (if (chain-assoc-get 'page:last?  props #f)
+-                         (interpret-markup layout props arg)
+-                         empty-stencil))
+-      \fill-line { \fromproperty #'header:copyright }
+-    }
+-  }
+   ragged-last-bottom = ##f
+   ragged-bottom = ##f
+   first-page-number = 65
+@@ -40,7 +20,6 @@
+     title = \markup {\fontsize #3 \cTitre}
+     subsubtitle = \markup {\fontsize #3 "III"}
+     composer =	\markup {\fontsize #2 \cCompositeur}
+-    copyright = \cCopyright
+   }	%%% fin header
+ 
+   \score {
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-4.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-4.ly
+index 71b213de9..f18d9716b 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-4.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Score-4.ly
+@@ -10,19 +10,6 @@
+   bottom-margin = 5\mm
+   obsolete-before-title-space = 5\mm  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+   head-separation = 5\mm
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line {
+-        %% Copyright header field only on first page.
+-        %%  \if \on-first-page \fromproperty #'header:copyright
+-        \fromproperty #'header:copyright
+-      }
+-      \fill-line {
+-        %% Tagline header field only on last page.
+-        \if \on-last-page \fromproperty #'header:tagline
+-      }
+-    }
+-  }
+   systemSeparatorMarkup = \slashSeparator
+   ragged-last-bottom = ##f
+   ragged-bottom = ##f
+@@ -34,7 +21,6 @@
+     title = \markup {\fontsize #3 \cTitre}
+     subsubtitle = \markup {\fontsize #3 "IV"}
+     composer =	\markup {\fontsize #2 \cCompositeur}
+-    copyright = \cCopyright
+   }	%%% fin header
+ 
+   \score {
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Timbales.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Timbales.ly
+index 0688b4a1b..4e004a0d1 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Timbales.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Timbales.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Timbales"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Timbales"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon1.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon1.ly
+index 7a5bbe97f..df024957b 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon1.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon1.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Violon 1"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Violon 1"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon2.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon2.ly
+index 13c5f0fb1..5d14c3cf2 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon2.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violon2.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   %	first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Violon 2"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"Violon 2"}
+   }	%% fin header
+diff --git a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violoncelle.ly b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violoncelle.ly
+index efc3d2d49..b24aeeb8c 100644
+--- a/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violoncelle.ly
++++ b/ftp/MehulEN/Symphonie-1/Symphonie-1-lys/Violoncelle.ly
+@@ -20,7 +20,6 @@
+     \unless \on-first-page \fromproperty #'header:instrumentHeader
+     " "
+   }
+-  oddFooterMarkup = \markup \fill-line \teeny { \fromproperty #'header:copyright }
+   ragged-last-bottom = ##f
+   %	first-page-number = 2
+ }	%% fin paper
+@@ -28,7 +27,6 @@
+   \header {
+     title = \cTitre
+     composer =	\cCompositeur
+-    copyright = \cCopyright
+     poet = \markup \box { \pad-around #1 {"Violoncelle"}}	%% placé en haut à gauche
+     instrumentHeader = \markup {"violoncelle"}
+   }	%% fin header
+diff --git a/ftp/MontePd/01-3-01/01-3-01.ly b/ftp/MontePd/01-3-01/01-3-01.ly
+index 94db1d936..e32001ce1 100644
+--- a/ftp/MontePd/01-3-01/01-3-01.ly
++++ b/ftp/MontePd/01-3-01/01-3-01.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Unknown"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-02/01-3-02.ly b/ftp/MontePd/01-3-02/01-3-02.ly
+index cc9e2d52a..062c13774 100644
+--- a/ftp/MontePd/01-3-02/01-3-02.ly
++++ b/ftp/MontePd/01-3-02/01-3-02.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Lodovico Martelli"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-03/01-3-03.ly b/ftp/MontePd/01-3-03/01-3-03.ly
+index 54c729122..ab40177bc 100644
+--- a/ftp/MontePd/01-3-03/01-3-03.ly
++++ b/ftp/MontePd/01-3-03/01-3-03.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Bernardo Tasso"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-04/01-3-04.ly b/ftp/MontePd/01-3-04/01-3-04.ly
+index c863afbcf..0e0e2052a 100644
+--- a/ftp/MontePd/01-3-04/01-3-04.ly
++++ b/ftp/MontePd/01-3-04/01-3-04.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Giovanni Vendramin"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-05/01-3-05.ly b/ftp/MontePd/01-3-05/01-3-05.ly
+index 779faad26..550b980e6 100644
+--- a/ftp/MontePd/01-3-05/01-3-05.ly
++++ b/ftp/MontePd/01-3-05/01-3-05.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Bernardo Tasso"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-06/01-3-06.ly b/ftp/MontePd/01-3-06/01-3-06.ly
+index d7fcc737e..314f28e13 100644
+--- a/ftp/MontePd/01-3-06/01-3-06.ly
++++ b/ftp/MontePd/01-3-06/01-3-06.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Luigi Alamanni"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-07/01-3-07.ly b/ftp/MontePd/01-3-07/01-3-07.ly
+index 544d01465..a20250a52 100644
+--- a/ftp/MontePd/01-3-07/01-3-07.ly
++++ b/ftp/MontePd/01-3-07/01-3-07.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Luigi Alamanni"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-08/01-3-08.ly b/ftp/MontePd/01-3-08/01-3-08.ly
+index af69493c9..ccd53a9e8 100644
+--- a/ftp/MontePd/01-3-08/01-3-08.ly
++++ b/ftp/MontePd/01-3-08/01-3-08.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Gandolfo Porrino"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-09/01-3-09.ly b/ftp/MontePd/01-3-09/01-3-09.ly
+index dabbb5a5d..977306940 100644
+--- a/ftp/MontePd/01-3-09/01-3-09.ly
++++ b/ftp/MontePd/01-3-09/01-3-09.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Petronio Barbati"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-10/01-3-10.ly b/ftp/MontePd/01-3-10/01-3-10.ly
+index 5b391ff5d..3cf79d471 100644
+--- a/ftp/MontePd/01-3-10/01-3-10.ly
++++ b/ftp/MontePd/01-3-10/01-3-10.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Petronio Barbati"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-11/01-3-11.ly b/ftp/MontePd/01-3-11/01-3-11.ly
+index 7ee59e4f3..3ef06927c 100644
+--- a/ftp/MontePd/01-3-11/01-3-11.ly
++++ b/ftp/MontePd/01-3-11/01-3-11.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Pietro Barignano"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-12/01-3-12.ly b/ftp/MontePd/01-3-12/01-3-12.ly
+index cd0e6047a..0549d06ad 100644
+--- a/ftp/MontePd/01-3-12/01-3-12.ly
++++ b/ftp/MontePd/01-3-12/01-3-12.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Pietro Barignano"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-13/01-3-13.ly b/ftp/MontePd/01-3-13/01-3-13.ly
+index 7183252ab..bc4025ab8 100644
+--- a/ftp/MontePd/01-3-13/01-3-13.ly
++++ b/ftp/MontePd/01-3-13/01-3-13.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Cavalier Gandolfo"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-14/01-3-14.ly b/ftp/MontePd/01-3-14/01-3-14.ly
+index bd69ccd6f..15daa4a12 100644
+--- a/ftp/MontePd/01-3-14/01-3-14.ly
++++ b/ftp/MontePd/01-3-14/01-3-14.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Angelo Di Costanzo"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-15/01-3-15.ly b/ftp/MontePd/01-3-15/01-3-15.ly
+index 7d3c89783..7962b891b 100644
+--- a/ftp/MontePd/01-3-15/01-3-15.ly
++++ b/ftp/MontePd/01-3-15/01-3-15.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Vincenzo Quirino"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-16/01-3-16.ly b/ftp/MontePd/01-3-16/01-3-16.ly
+index b347d3b67..d16a7c510 100644
+--- a/ftp/MontePd/01-3-16/01-3-16.ly
++++ b/ftp/MontePd/01-3-16/01-3-16.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Angelo Di Costanzo"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-17/01-3-17.ly b/ftp/MontePd/01-3-17/01-3-17.ly
+index e5f4f1695..3dea0cbf6 100644
+--- a/ftp/MontePd/01-3-17/01-3-17.ly
++++ b/ftp/MontePd/01-3-17/01-3-17.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Francesco Mario Molza"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-18/01-3-18.ly b/ftp/MontePd/01-3-18/01-3-18.ly
+index 3f143dc0e..683cc52f9 100644
+--- a/ftp/MontePd/01-3-18/01-3-18.ly
++++ b/ftp/MontePd/01-3-18/01-3-18.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Ercole Bentivoglio"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-19/01-3-19.ly b/ftp/MontePd/01-3-19/01-3-19.ly
+index 6141aeb3c..cd151d970 100644
+--- a/ftp/MontePd/01-3-19/01-3-19.ly
++++ b/ftp/MontePd/01-3-19/01-3-19.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Ercole Bentivoglio"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-20/01-3-20.ly b/ftp/MontePd/01-3-20/01-3-20.ly
+index 0d61e27a0..2dbf351e3 100644
+--- a/ftp/MontePd/01-3-20/01-3-20.ly
++++ b/ftp/MontePd/01-3-20/01-3-20.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Angelo Di Costanza"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-21/01-3-21.ly b/ftp/MontePd/01-3-21/01-3-21.ly
+index c67b1485c..dade2fdde 100644
+--- a/ftp/MontePd/01-3-21/01-3-21.ly
++++ b/ftp/MontePd/01-3-21/01-3-21.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Unknown"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-22/01-3-22.ly b/ftp/MontePd/01-3-22/01-3-22.ly
+index 54e585568..22a080b65 100644
+--- a/ftp/MontePd/01-3-22/01-3-22.ly
++++ b/ftp/MontePd/01-3-22/01-3-22.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Vincenzo Quirino"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-23/01-3-23.ly b/ftp/MontePd/01-3-23/01-3-23.ly
+index 48786a54b..9952a49b4 100644
+--- a/ftp/MontePd/01-3-23/01-3-23.ly
++++ b/ftp/MontePd/01-3-23/01-3-23.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Remigio (Fiorentino) Nannini"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-24/01-3-24.ly b/ftp/MontePd/01-3-24/01-3-24.ly
+index 291f35b8d..0fbaa9f15 100644
+--- a/ftp/MontePd/01-3-24/01-3-24.ly
++++ b/ftp/MontePd/01-3-24/01-3-24.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Remigio (Fiorentino) Nannini"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-25/01-3-25.ly b/ftp/MontePd/01-3-25/01-3-25.ly
+index ee073d6cf..9de0df177 100644
+--- a/ftp/MontePd/01-3-25/01-3-25.ly
++++ b/ftp/MontePd/01-3-25/01-3-25.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Angelo Di Costanza"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-26/01-3-26.ly b/ftp/MontePd/01-3-26/01-3-26.ly
+index 7c45b1aea..9459db4ac 100644
+--- a/ftp/MontePd/01-3-26/01-3-26.ly
++++ b/ftp/MontePd/01-3-26/01-3-26.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Unknown"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-27/01-3-27.ly b/ftp/MontePd/01-3-27/01-3-27.ly
+index c74ed5536..224eb3446 100644
+--- a/ftp/MontePd/01-3-27/01-3-27.ly
++++ b/ftp/MontePd/01-3-27/01-3-27.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Unknown"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-28/01-3-28.ly b/ftp/MontePd/01-3-28/01-3-28.ly
+index d442ea8ac..bd770a435 100644
+--- a/ftp/MontePd/01-3-28/01-3-28.ly
++++ b/ftp/MontePd/01-3-28/01-3-28.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Remigio (Fiorentino) Nannini"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/MontePd/01-3-29/01-3-29.ly b/ftp/MontePd/01-3-29/01-3-29.ly
+index 975df185f..46226887b 100644
+--- a/ftp/MontePd/01-3-29/01-3-29.ly
++++ b/ftp/MontePd/01-3-29/01-3-29.ly
+@@ -78,11 +78,6 @@ global = {
+   mutopiacomposer = "MontePd"
+   source = "http://www.bibliotecamusica.it/cmbm/scripts/gaspari/scheda.asp?id=7630"
+   poet= "Remigio (Fiorentino) Nannini"
+-  copyright = \markup \column {
+-    \center-align {"Copyright © 2014 Aaron Dalton."}
+-    \center-align {"Licensed under the Creative Commons Attribution 4.0 International License."}
+-    \center-align {"http://perlkonig.com/about/masters-thesis"}
+-  }
+ 
+   mutopiainstrument = "Voice"
+   publishDate = "2014-01-26"
+diff --git a/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/titling.ily b/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/titling.ily
+index e364be793..dc65778f3 100644
+--- a/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/titling.ily
++++ b/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/titling.ily
+@@ -11,19 +11,10 @@
+     title=##f
+     subtitle=##f
+     composer =##f
+-    tagline = ##f
+   } %header
+ 
+   \paper{
+-    oddFooterMarkup = \markup {
+-      \on-the-fly #first-page
+-      \fill-line {
+-        \fontsize #2 \override #'(baseline-skip . 3) {
+-          \column { "©2010 Martin Straeten"  "martin.straeten@gmx.de" \vspace #4 }
+-          { "Creative Commons Attribution-ShareAlike 3.0" }
+-        }
+-      }
+-    }
++    oddFooterMarkup = \markup \null
+   } %paper
+ 
+   %titling
+diff --git a/ftp/SittH/O32/Hans_Sitt-100_Etudes_Op32-Book1/Hans_Sitt-100_Etudes_Op32-Book1-lys/cover.ly b/ftp/SittH/O32/Hans_Sitt-100_Etudes_Op32-Book1/Hans_Sitt-100_Etudes_Op32-Book1-lys/cover.ly
+index b262451d0..919b134db 100644
+--- a/ftp/SittH/O32/Hans_Sitt-100_Etudes_Op32-Book1/Hans_Sitt-100_Etudes_Op32-Book1-lys/cover.ly
++++ b/ftp/SittH/O32/Hans_Sitt-100_Etudes_Op32-Book1/Hans_Sitt-100_Etudes_Op32-Book1-lys/cover.ly
+@@ -16,8 +16,11 @@
+   poet = " "
+   dedication = " "
+   lastupdated = "2007-02-13"
+-  tagline =  \markup \center-column \fontsize #-3 {\line { Published under the \with-url "http://creativecommons.org/licenses/by-sa/2.5" Creative Commons Attribution-ShareAlike license} \line { "Last update:" \lastupdated }    }
+   oddheader = " "
++  license = "CC-BY-SA-4.0"
++  maintainer = "Erasmo Fernandes"
++  publishDate = "2018-12-11"
++  mutopiaId = "929"
+ 
+ 
+ }
+-- 
+2.56.1
+

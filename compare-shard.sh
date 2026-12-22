@@ -21,6 +21,13 @@
 #                generated footer
 #   repub.tsv    piece, PDF, how REPUB differs from HEAD: bytes, text, or
 #                pages, or the status of REPUB
+#   lastpage.tsv piece, PDF of HEAD, ok when the full text of its last
+#                page has the footer with the date, ID, typesetter, and
+#                license that the metadata of the piece gives, else none
+#                or what the footer lacks, then the footer or the end of
+#                the page
+#   thin.tsv     piece, PDF of HEAD, page, footer of the page that lacks
+#                the date and ID or the typesetter
 #   errors.tsv   piece, error message of a tool
 #
 # Usage: compare-shard.sh BASE HEAD REPUB OUT
@@ -29,7 +36,7 @@ base=$1 head=$2 repub=$3 out=$4
 mkdir --parents -- "$out/diffs"
 tmp=$(mktemp --directory)
 trap 'rm --recursive --force -- "$tmp"' EXIT
-for report in status log-new log-gone files pages body footers midi source repub errors; do
+for report in status log-new log-gone files pages body footers midi source repub lastpage thin errors; do
   : >"$out/$report.tsv"
 done
 
@@ -96,6 +103,48 @@ norm_log() {
     LC_ALL=C sort --unique
 }
 listing() { (cd -- "$1" && find . -type f -name "$2" -printf '%P\n' | LC_ALL=C sort); }
+# Header field NAME of the metadata of PIECE in HEAD
+field() {
+  grep --only-matching --max-count=1 -- "($2 \\. \"[^\"]*\")" "$head/build/meta/$1.scm" |
+    sed 's/^([A-Za-z]* \. "\(.*\)")$/\1/' || true
+}
+# Rows of lastpage.tsv and thin.tsv for PDF of PIECE at PATH
+check_footers() {
+  local piece=$1 pdf=$2 path=$3 n text foot verdict
+  local date id maintainer license
+  date=$(field "$piece" publishDate)
+  id=$(field "$piece" mutopiaId)
+  maintainer=$(field "$piece" maintainer)
+  license=$(field "$piece" license)
+  n=$(pages "$path")
+  text=$(pdftotext -q -f "${n:-1}" -l "${n:-1}" -- "$path" - 2>/dev/null |
+    tr --squeeze-repeats '\n\f\t ' ' ')
+  if [[ $text != *"Mutopia Project"* ]]; then
+    verdict=none foot=${text: -160}
+  else
+    foot="Mutopia Project${text#*Mutopia Project}"
+    foot=${foot:0:400}
+    verdict=
+    [[ -z $date || $foot == *"$date"* ]] || verdict+=,date
+    [[ -z $id || $foot == *"/$id"* ]] || verdict+=,id
+    [[ -z $maintainer || $foot == *" by "* ]] || verdict+=,maintainer
+    [[ -z $license || $text =~ Creative\ Commons|GPL|free\ to\ distribute ]] || verdict+=,license
+    verdict=${verdict#,}
+    verdict=${verdict:-ok}
+    foot=${foot:0:200}
+  fi
+  printf '%s\t%s\t%s\t%s\n' "$piece" "$pdf" "$verdict" "$foot" >>"$out/lastpage.tsv"
+  pdftotext -q -- "$path" - 2>/dev/null | awk -v RS='\f' -v piece="$piece" -v pdf="$pdf" '
+    {
+      gsub(/[ \t\n]+/, " ")
+      i = index($0, "Mutopia Project")
+      if (!i) next
+      f = substr($0, i, 400)
+      if (f !~ /[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\/[0-9]+/ || f !~ /Typeset using LilyPond by /)
+        print piece "\t" pdf "\t" NR "\t" substr(f, 1, 200)
+    }
+  ' >>"$out/thin.tsv"
+}
 # Lines of the file or stream B that A lacks, in the order of B
 missing_from() { awk 'FILENAME == ARGV[1] { seen[$0]; next } !($0 in seen)' "$1" "$2"; }
 
@@ -132,6 +181,7 @@ compare_piece() {
   fi
   while IFS= read -r pdf; do
     ph=$(pages "$tmp/h/$pdf")
+    check_footers "$piece" "$pdf" "$tmp/h/$pdf"
     if [[ -f $tmp/b/$pdf ]]; then
       pb=$(pages "$tmp/b/$pdf")
       [[ $pb == "$ph" ]] || printf '%s\t%s\t%s\t%s\n' "$piece" "$pdf" "$pb" "$ph" >>"$out/pages.tsv"

@@ -1,0 +1,1440 @@
+From 854720ba8076c45d246ec3a41ca4c24651f9cb05 Mon Sep 17 00:00:00 2001
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+Date: Mon, 21 Dec 2026 21:09:28 -0800
+Subject: [PATCH 1/8] treewide: print the generated footer in the page footers
+ of 27 pieces
+
+The page footers that the \paper blocks of 27 pieces set left out the
+tagline, so these pieces printed no generated footer:
+
+- 11 pieces, such as BurnsD/two-duo and
+  SousaJP/TheStarsAndStripesForever, whose page footer printed the logo
+  footer of the copyright field on the first page, lose that page
+  footer, the logo footer, tagline = ##f, and an empty mytagline or
+  myfoot, and print the default footer.
+- LutkinPC/TheLordBlessYou/brass-quartet and guitar-duo and
+  MozartWA/KV265/guitar-duo-complete lose the logo footer and
+  tagline = ##f.  Their page footer prints the tagline on the last page
+  in place of the copyright, and their running footer drops the date and
+  ID, which the generated footer prints.
+- BachJS/BWV1055/bwv1055, BoismortierJBd/O52/Premier_Balet_de_Village,
+  LoeilletJB/Op2No12, MozartWA/KV488/Mozart-KV488, and
+  MozartWA/KV525/MozartWA-KV525 lose the logo footer and
+  tagline = ##f.  Their page footer prints the tagline on the last page
+  in place of the copyright on the first page of each bookpart.
+- BuxtehudeD/MembraJesuNostri, BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut, and
+  PurcellH/Z135/JehovaQuamMulti lose the boxed footer and
+  tagline = ##f, and their page footer prints the tagline on the last
+  page.  The headers of the parts and the voices of the first two get
+  the license, maintainer, publishDate, and mutopiaId fields of the
+  score, from which the footer is made.
+- Traditional/J95004-Doujan, J95006-ChidoriMeimei, and
+  J95010-NisshinDanpan lose the boxed footer and the page footer of Tom
+  Potter, whose arranger, source, and typesetter their header fields
+  already give, and print the default footer.
+- GossecFJ/Gossec-Symphonie-mib and Gossec-Symphonie-sib print the
+  tagline on the last page under their running footer.  Header.ly, which
+  holds the fields of each piece but which no score included, loses the
+  boxed footer and the title, subtitle, and composer that the book
+  header of the score also sets, and the score and the parts include it,
+  so that their footers have the fields.  The metadata of each piece,
+  which the build takes from the viola part, gets them as well.
+---
+ .../bwv1055/bwv1055-lys/common/conductor-paper.ily   |  8 ++++----
+ .../bwv1055/bwv1055-lys/common/mutopia-header.ily    |  2 --
+ .../bwv1055/bwv1055-lys/common/parts-paper.ily       |  8 ++++----
+ .../O67/sym5-1-guitar-duo/sym5-1-guitar-duo.ly       | 10 ----------
+ .../O90/LVB_Sonate_90_2/LVB_Sonate_90_2.ly           |  9 ---------
+ .../common/mutopia-header.ily                        |  2 --
+ .../Premier_Balet_de_Village-lys/common/styles.ily   |  8 ++++----
+ ftp/BurnsD/two-duo/two-duo.ly                        | 10 ----------
+ .../MembraJesuNostri-lys/MembraJesuNostri_parts.ly   |  5 ++++-
+ .../MembraJesuNostri-lys/MembraJesuNostri_score.ly   |  2 --
+ .../MembraJesuNostri-lys/MembraJesuNostri_voices.ly  |  5 ++++-
+ .../MembraJesuNostri/MembraJesuNostri-lys/style.ily  |  3 ++-
+ .../BuxWV4_AllesWasIhrTut-lys/BuxWV4_parts.ly        |  5 ++++-
+ .../BuxWV4_AllesWasIhrTut-lys/BuxWV4_score.ly        |  2 --
+ .../BuxWV4_AllesWasIhrTut-lys/BuxWV4_voices.ly       |  5 ++++-
+ .../BuxWV4_AllesWasIhrTut-lys/style.ily              |  3 ++-
+ .../CarcassiMethodPreludes/CarcassiMethodPreludes.ly | 10 ----------
+ .../O59/TwoMinorPreludes/TwoMinorPreludes.ly         | 10 ----------
+ .../Gossec-Symphonie-mib-lys/Alto.ly                 |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Basse.ly                |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Cor1.ly                 |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Cor2.ly                 |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Hautbois1.ly            |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Hautbois2.ly            |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Header.ly               |  4 ----
+ .../Gossec-Symphonie-mib-lys/Score.ly                |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Violon1.ly              |  4 +++-
+ .../Gossec-Symphonie-mib-lys/Violon2.ly              |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Alto.ly                 |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Basse.ly                |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Cor1.ly                 |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Cor2.ly                 |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Hautbois1.ly            |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Hautbois2.ly            |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Header.ly               |  4 ----
+ .../Gossec-Symphonie-sib-lys/Score.ly                |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Violon1.ly              |  4 +++-
+ .../Gossec-Symphonie-sib-lys/Violon2.ly              |  4 +++-
+ ftp/GranadosE/O37/oriental-duo/oriental-duo.ly       | 10 ----------
+ .../Op2No12/Op2No12-lys/common/mutopia-header.ily    |  2 --
+ ftp/LoeilletJB/Op2No12/Op2No12-lys/common/styles.ily |  8 ++++----
+ .../TheLordBlessYou/brass-quartet/brass-quartet.ly   |  6 ++----
+ .../TheLordBlessYou/guitar-duo/guitar-duo.ly         |  6 ++----
+ .../guitar-duo-complete-lys/guitar-duo-complete.ly   |  6 ++----
+ .../KV265/guitar-duo-varV/guitar-duo-varV.ly         | 10 ----------
+ .../Mozart-KV488/Mozart-KV488-lys/common/styles.ily  |  8 ++++----
+ .../Mozart-KV488/Mozart-KV488-lys/mutopia-header.ily |  2 --
+ .../MozartWA-KV525-lys/common/mutopia-header.ily     |  2 --
+ .../MozartWA-KV525-lys/common/styles.ily             |  8 ++++----
+ ftp/OlsonJJ/recuerdos-luna/recuerdos-luna.ly         | 10 ----------
+ .../JehovaQuamMulti-lys/JehovaQuamMulti_Score.ly     |  1 -
+ .../JehovaQuamMulti/JehovaQuamMulti-lys/style.ily    |  3 ++-
+ .../TheStarsAndStripesForever.ly                     |  7 -------
+ ftp/TarregaF/adelita-duo/adelita-duo.ly              | 10 ----------
+ ftp/TarregaF/lagrima-duo/lagrima-duo.ly              | 10 ----------
+ ftp/Traditional/J95004-Doujan/J95004-Doujan.ly       | 12 ------------
+ .../J95006-ChidoriMeimei/J95006-ChidoriMeimei.ly     | 12 ------------
+ .../J95010-NisshinDanpan/J95010-NisshinDanpan.ly     | 12 ------------
+ 58 files changed, 106 insertions(+), 226 deletions(-)
+
+diff --git a/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/conductor-paper.ily b/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/conductor-paper.ily
+index bb5da1036..2ac7dfbb5 100644
+--- a/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/conductor-paper.ily
++++ b/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/conductor-paper.ily
+@@ -63,8 +63,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line { \on-the-fly #not-part-first-page { \reference } }
+@@ -75,8 +75,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line { \on-the-fly #not-part-first-page { \reference } }
+diff --git a/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/mutopia-header.ily b/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/mutopia-header.ily
+index 23aa80524..08d96f29c 100644
+--- a/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/mutopia-header.ily
++++ b/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/mutopia-header.ily
+@@ -32,6 +32,4 @@
+ 
+   publishDate = "2015-11-04"
+   mutopiaId = "2050"
+-  copyright =  \markup { \override #'(baseline-skip . 0 ) \right-column { \sans \bold \with-url #"http://www.MutopiaProject.org" { \abs-fontsize #9  "Mutopia " \concat { \abs-fontsize #12 \with-color #white \char ##x01C0 \abs-fontsize #9 "Project " } } } \override #'(baseline-skip . 0 ) \center-column { \abs-fontsize #11.9 \with-color #grey \bold { \char ##x01C0 \char ##x01C0 } } \override #'(baseline-skip . 0 ) \column { \abs-fontsize #8 \sans \concat { " Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " \char ##x00A9 " " 2015 " by " \maintainer " " \char ##x2014 " " \concat { \publishDate "/" \mutopiaId } } \concat { \concat { \abs-fontsize #8 \sans{ " " \with-url #"http://creativecommons.org/licenses/by-sa/4.0/" "Creative Commons Attribution ShareAlike 4.0 International License " \char ##x2014 " free to distribute, modify, and perform" } } \abs-fontsize #13 \with-color #white \char ##x01C0 } } }
+-  tagline = ##f
+ }
+diff --git a/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/parts-paper.ily b/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/parts-paper.ily
+index 18e2dfe38..610260e77 100644
+--- a/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/parts-paper.ily
++++ b/ftp/BachJS/BWV1055/bwv1055/bwv1055-lys/common/parts-paper.ily
+@@ -112,8 +112,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright % \firstCopyRight
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line { \on-the-fly #not-part-first-page { \thisBigTitle } }
+@@ -125,8 +125,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright % \firstCopyRight
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line { \on-the-fly #not-part-first-page { \thisBigTitle } }
+diff --git a/ftp/BeethovenLv/O67/sym5-1-guitar-duo/sym5-1-guitar-duo.ly b/ftp/BeethovenLv/O67/sym5-1-guitar-duo/sym5-1-guitar-duo.ly
+index 7985cdd1a..be10f113d 100644
+--- a/ftp/BeethovenLv/O67/sym5-1-guitar-duo/sym5-1-guitar-duo.ly
++++ b/ftp/BeethovenLv/O67/sym5-1-guitar-duo/sym5-1-guitar-duo.ly
+@@ -15,7 +15,6 @@
+   style = "Classical"
+   date = "1804-1808"
+   source = "Leipzig: Breitkopf & Härtel, n.d.(1865). Plates 10668–10672"
+-  mytagline = ##f
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -29,8 +28,6 @@
+ 
+   publishDate = "2017-10-31"
+   mutopiaId = "2202"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -43,13 +40,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##f
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #1 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/BeethovenLv/O90/LVB_Sonate_90_2/LVB_Sonate_90_2.ly b/ftp/BeethovenLv/O90/LVB_Sonate_90_2/LVB_Sonate_90_2.ly
+index 9b6d19dc5..52e9e995b 100644
+--- a/ftp/BeethovenLv/O90/LVB_Sonate_90_2/LVB_Sonate_90_2.ly
++++ b/ftp/BeethovenLv/O90/LVB_Sonate_90_2/LVB_Sonate_90_2.ly
+@@ -15,8 +15,6 @@
+   maintainer = "Stelios Samelis"
+   publishDate = "2017-11-06"
+   mutopiaId = "909"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -25,13 +23,6 @@
+   %#(set-paper-size "letter")  %uncomment to test specific paper size
+   ragged-last-bottom = ##f
+   print-first-page-number = ##f
+-  oddFooterMarkup = \markup {
+-    \fill-line {
+-      \on-the-fly #first-page
+-      \column { \vspace #1 \fromproperty #'header:copyright }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ \score {
+diff --git a/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/mutopia-header.ily b/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/mutopia-header.ily
+index c81891d31..22666b5dd 100644
+--- a/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/mutopia-header.ily
++++ b/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/mutopia-header.ily
+@@ -12,6 +12,4 @@
+   mutopiainstrument =  "Flute, violin and guitar"
+   publishDate = "2019-01-20"
+   mutopiaId = "2240"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " ©" 2019 ""by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { \with-url #"http://creativecommons.org/licenses/by-sa/4.0/" "Creative Commons Attribution ShareAlike 4.0 International License" " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+diff --git a/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/styles.ily b/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/styles.ily
+index 88501a741..16da2d18f 100755
+--- a/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/styles.ily
++++ b/ftp/BoismortierJBd/O52/Premier_Balet_de_Village/Premier_Balet_de_Village-lys/common/styles.ily
+@@ -134,8 +134,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line {
+@@ -150,8 +150,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line {
+diff --git a/ftp/BurnsD/two-duo/two-duo.ly b/ftp/BurnsD/two-duo/two-duo.ly
+index 792b6ba35..cf745810e 100644
+--- a/ftp/BurnsD/two-duo/two-duo.ly
++++ b/ftp/BurnsD/two-duo/two-duo.ly
+@@ -11,7 +11,6 @@
+   source = "Unpublished manuscript dated 10/25/1990 with permission of Dennis Burns"
+   moreInfo = "A recording of Dennis Burns playing this song is on track 11 of the album “A Rose on the Lake”, © 2005 Bolder Sounds."
+   style = "Romantic"
+-  mytagline = ##f
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -25,8 +24,6 @@
+ 
+   publishDate = "2017-11-05"
+   mutopiaId = "2205"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " ©" 2017 ""by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { \with-url #"http://creativecommons.org/licenses/by-sa/4.0/" "Creative Commons Attribution ShareAlike 4.0 International License" " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -39,13 +36,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##f
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #1 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_parts.ly b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_parts.ly
+index f0f31d3f0..31468986e 100644
+--- a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_parts.ly
++++ b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_parts.ly
+@@ -8,7 +8,10 @@ mystaffsize = #18
+   %	subtitle = ##f
+   composer = "D.Buxtehude"
+   instrument = ##f
+-  tagline = ##f
++  license = "CC-BY-SA-4.0"
++  maintainer = "Martin Straeten"
++  publishDate = "2010-01-08"
++  mutopiaId = "1729"
+ }
+ 
+ %additional paper settings
+diff --git a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_score.ly b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_score.ly
+index 7b720121e..3a3755d9e 100644
+--- a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_score.ly
++++ b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_score.ly
+@@ -9,7 +9,6 @@ mystaffsize = #15
+   title = "Membra Jesu nostri"
+   subtitle = ""
+   composer = "D.Buxtehude"
+-  tagline = ##f
+   mutopiatitle = "Membra Jesu nostri"
+   mutopiacomposer = "BuxtehudeD"
+   mutopiapoet = ""
+@@ -23,7 +22,6 @@ mystaffsize = #15
+   maintainerEmail = "martin.straeten@gmx.de"
+   publishDate = "2010-01-08"
+   mutopiaId = "1729"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } }
+ }
+ 
+ %additional paper settings
+diff --git a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_voices.ly b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_voices.ly
+index c113656dd..526988851 100644
+--- a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_voices.ly
++++ b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/MembraJesuNostri_voices.ly
+@@ -9,7 +9,10 @@ mystaffsize = #18
+   subtitle = ##f
+   composer = "D.Buxtehude"
+   instrument = ##f
+-  tagline = ##f
++  license = "CC-BY-SA-4.0"
++  maintainer = "Martin Straeten"
++  publishDate = "2010-01-08"
++  mutopiaId = "1729"
+ }
+ 
+ %additional paper settings
+diff --git a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/style.ily b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/style.ily
+index c0c179bba..d30bc567e 100644
+--- a/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/style.ily
++++ b/ftp/BuxtehudeD/MembraJesuNostri/MembraJesuNostri-lys/style.ily
+@@ -22,7 +22,7 @@
+                            "Courier"
+                            (/ mystaffsize 20)))
+   %footer
+-  oddFooterMarkup = \markup {
++  oddFooterMarkup = \markup \column {
+     \fill-line {
+       \tiny {
+         {"published using lilypond"}
+@@ -30,6 +30,7 @@
+         \epsfile #X #10 #"by-sa.eps"
+       }
+     }
++    \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline }
+   }
+ }%paper
+ 
+diff --git a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_parts.ly b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_parts.ly
+index 3f6505fd2..12b445c1b 100644
+--- a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_parts.ly
++++ b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_parts.ly
+@@ -3,7 +3,10 @@
+   title = "Alles was ihr tut"
+   subtitle = "BuxWV 4"
+   composer = "D.Buxtehude"
+-  tagline = ##f
++  license = "CC-BY-SA-4.0"
++  maintainer = "Martin Straeten"
++  publishDate = "2009-10-14"
++  mutopiaId = "1713"
+ }
+ mystaffsize = #20
+ \include "style.ily"
+diff --git a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_score.ly b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_score.ly
+index b5eabdb7d..6b92ef00b 100644
+--- a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_score.ly
++++ b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_score.ly
+@@ -9,7 +9,6 @@ mystaffsize = #14.5
+   title = "Alles was ihr tut"
+   subtitle = "BuxWV 4"
+   composer = "D.Buxtehude"
+-  tagline = ##f
+   mutopiatitle = "Alles was ihr tut"
+   mutopiacomposer = "BuxtehudeD"
+   mutopiapoet = ""
+@@ -24,7 +23,6 @@ mystaffsize = #14.5
+ 
+   publishDate = "2009-10-14"
+   mutopiaId = "1713"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2009. \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details see: \hspace #-0.5 \with-url "http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } }
+ }
+ 
+ %options
+diff --git a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_voices.ly b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_voices.ly
+index 7831629b2..87b296cff 100644
+--- a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_voices.ly
++++ b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/BuxWV4_voices.ly
+@@ -4,7 +4,10 @@
+   subtitle = "BuxWV 4"
+   composer = "D.Buxtehude"
+   instrument = "CATB"
+-  tagline = ##f
++  license = "CC-BY-SA-4.0"
++  maintainer = "Martin Straeten"
++  publishDate = "2009-10-14"
++  mutopiaId = "1713"
+ }
+ mystaffsize = #18
+ \include "style.ily"
+diff --git a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/style.ily b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/style.ily
+index e3c5c48b5..7d51b8bda 100644
+--- a/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/style.ily
++++ b/ftp/BuxtehudeD/Wv4/BuxWV4_AllesWasIhrTut/BuxWV4_AllesWasIhrTut-lys/style.ily
+@@ -16,7 +16,7 @@
+   property-defaults.fonts.sans = "Trebuchet"
+   property-defaults.fonts.typewriter = "Courier"
+   %footer
+-  oddFooterMarkup = \markup {
++  oddFooterMarkup = \markup \column {
+     \fill-line {
+       \tiny {
+         {"published using lilypond"}
+@@ -24,6 +24,7 @@
+         \epsfile #X #10 #"by-sa.eps"
+       }
+     }
++    \fill-line { \if \on-last-page \fromproperty #'header:tagline }
+   }
+ }%paper
+ 
+diff --git a/ftp/CarcassiM/O59/CarcassiMethodPreludes/CarcassiMethodPreludes.ly b/ftp/CarcassiM/O59/CarcassiMethodPreludes/CarcassiMethodPreludes.ly
+index ed355b61f..72e6cb3ca 100644
+--- a/ftp/CarcassiM/O59/CarcassiMethodPreludes/CarcassiMethodPreludes.ly
++++ b/ftp/CarcassiM/O59/CarcassiMethodPreludes/CarcassiMethodPreludes.ly
+@@ -9,7 +9,6 @@
+   date = "1836"
+   source = "Bryn Mawr: Oliver Ditson Company, 1906."
+   moreInfo = "This is the full set from Carcassi's original 1836 method book, as edited (and improved) by Santisteban in the 1906 edition."
+-  mytagline = ""
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -25,8 +24,6 @@
+ 
+   publishDate = "2017-12-30"
+   mutopiaId = "2209"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper {
+@@ -38,13 +35,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##f
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #2 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/CarcassiM/O59/TwoMinorPreludes/TwoMinorPreludes.ly b/ftp/CarcassiM/O59/TwoMinorPreludes/TwoMinorPreludes.ly
+index 6159ae748..5bb5c8f38 100644
+--- a/ftp/CarcassiM/O59/TwoMinorPreludes/TwoMinorPreludes.ly
++++ b/ftp/CarcassiM/O59/TwoMinorPreludes/TwoMinorPreludes.ly
+@@ -9,7 +9,6 @@
+   date = "1836"
+   source = "Bryn Mawr: Oliver Ditson Company, 1906."
+   moreInfo = "These two lovely little exercises from Carcassi's method book are an excellent performance pair for the beginning guitarist, and a good vehicle for exploring the expressive power of various tempos and dynamics."
+-  mytagline = ""
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -25,8 +24,6 @@
+ 
+   publishDate = "2017-11-05"
+   mutopiaId = "2204"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper {
+@@ -39,13 +36,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##t
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #2 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Alto.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Alto.ly
+index 2e5091cbd..64703b42e 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Alto.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Alto.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   %  first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Basse.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Basse.ly
+index 7e7653ed1..72c622581 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Basse.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Basse.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   %  first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor1.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor1.ly
+index b3018857f..b091357c9 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor1.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor1.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor2.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor2.ly
+index 2fc0afe83..2dc4b2051 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor2.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Cor2.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois1.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois1.ly
+index 4de6f7a74..d8e690865 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois1.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois1.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois2.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois2.ly
+index 66313133a..e9d326c0c 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois2.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Hautbois2.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Header.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Header.ly
+index 4bbfbf304..b1bd5e33f 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Header.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Header.ly
+@@ -1,7 +1,4 @@
+ \header {
+-  title = \markup {\fontsize #2 "Symphonie n°2"}
+-  subtitle =	\markup {\fontsize #2 "mi bémol"}
+-  composer =	\markup {\fontsize #2 "François-Joseph GOSSEC (1734-1829)"}
+   mutopiatitle = "Symphonie n°2"
+   mutopiacomposer = "GossecFJ"
+   mutopiainstrument = "Orchestra: Oboe, Horn, Violin, Viola, Bass"
+@@ -13,5 +10,4 @@
+ 
+   publishDate = "2013-03-23"
+   mutopiaId = "1320"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \abs-fontsize #10 \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \concat { \abs-fontsize #8 www. \abs-fontsize #11 MutopiaProject \abs-fontsize #8 .org } \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \abs-fontsize #10 \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \concat { \abs-fontsize #8 www. \abs-fontsize #11 LilyPond \abs-fontsize #8 .org }} by \concat { \maintainer . } \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \abs-fontsize #8 \line { This sheet music has been placed in the public domain by the typesetter, for details \concat { see: \hspace #0.3 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } } }
+ }
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Score.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Score.ly
+index 7d8550d97..61ce830fb 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Score.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Score.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ #(set-global-staff-size 14)
+ 
+ \paper{
+@@ -11,7 +13,7 @@
+   head-separation = 5\mm
+   obsolete-between-system-padding = 5\mm  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+   obsolete-between-system-space = 5\mm  system-system-spacing #'basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing #'basic-distance = #(/ obsolete-between-system-space staff-space)
+-  oddFooterMarkup = \markup { \tiny {\italic{"Le Concert - 1032 "} "Gossec: Symphonie n°2 en mi bémol"}}
++  oddFooterMarkup = \markup \column { \tiny {\italic{"Le Concert - 1032 "} "Gossec: Symphonie n°2 en mi bémol"} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+ }
+ 
+ \book{
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon1.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon1.ly
+index f481bbe0e..a5be3429e 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon1.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon1.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   %  first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon2.ly b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon2.ly
+index 1e427f966..69655c9dc 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon2.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-mib/Gossec-Symphonie-mib-lys/Violon2.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {\italic{"Le Concert - 1032 "} "Gossec - Symphonie n°2 en mi bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   %  first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Alto.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Alto.ly
+index 10f1287da..312a7b21b 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Alto.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Alto.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+@@ -7,7 +9,7 @@
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-page-top-space = 5.0  top-system-spacing #'basic-distance = #(/ obsolete-page-top-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Basse.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Basse.ly
+index a5747a0d1..1764fa16a 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Basse.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Basse.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+@@ -7,7 +9,7 @@
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-page-top-space = 5.0  top-system-spacing #'basic-distance = #(/ obsolete-page-top-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor1.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor1.ly
+index 5ddb6abaa..9d6f263ec 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor1.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor1.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+@@ -8,7 +10,7 @@
+   obsolete-page-top-space = 5.0  top-system-spacing #'basic-distance = #(/ obsolete-page-top-space staff-space)
+   obsolete-between-title-space = 5.0  markup-markup-spacing #'basic-distance = #(/ obsolete-between-title-space staff-space)
+   obsolete-between-system-padding = 5.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor2.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor2.ly
+index bf91c6c3d..cfa5b0d73 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor2.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Cor2.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+@@ -8,7 +10,7 @@
+   obsolete-page-top-space = 5.0  top-system-spacing #'basic-distance = #(/ obsolete-page-top-space staff-space)
+   obsolete-between-title-space = 5.0  markup-markup-spacing #'basic-distance = #(/ obsolete-between-title-space staff-space)
+   obsolete-between-system-padding = 5.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois1.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois1.ly
+index 4bec4dc19..aa062ee92 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois1.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois1.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   ragged-last-bottom = ##f
+ }
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois2.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois2.ly
+index 8115c5d33..b4157df85 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois2.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Hautbois2.ly
+@@ -1,12 +1,14 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+   bottom-margin = 3.0
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   ragged-last-bottom = ##f
+ }
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Header.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Header.ly
+index ae0b45164..e33bcc40c 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Header.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Header.ly
+@@ -1,7 +1,4 @@
+ \header {
+-  title = \markup {\fontsize #2 "Symphonie n°1"}
+-  subtitle =	\markup {\fontsize #2 "si bémol"}
+-  composer =	\markup {\fontsize #2 "François-Joseph GOSSEC (1734-1829)"}
+   mutopiatitle = "Symphonie n°1"
+   mutopiacomposer = "GossecFJ"
+   mutopiainstrument = "Orchestra: Oboe, Horn, Violin, Viola, Bass"
+@@ -13,5 +10,4 @@
+ 
+   publishDate = "2013-03-23"
+   mutopiaId = "1266"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \abs-fontsize #10 \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \concat { \abs-fontsize #8 www. \abs-fontsize #11 MutopiaProject \abs-fontsize #8 .org } \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \abs-fontsize #10 \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \concat { \abs-fontsize #8 www. \abs-fontsize #11 LilyPond \abs-fontsize #8 .org }} by \concat { \maintainer . } \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \abs-fontsize #8 \line { This sheet music has been placed in the public domain by the typesetter, for details \concat { see: \hspace #0.3 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } } }
+ }
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Score.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Score.ly
+index 6ed08e13c..6f66a6290 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Score.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Score.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ #(set-global-staff-size 14)
+ 
+ \paper{
+@@ -11,7 +13,7 @@
+   head-separation = 5\mm
+   obsolete-between-system-padding = 5\mm  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+   obsolete-between-system-space = 5\mm  system-system-spacing #'basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing #'basic-distance = #(/ obsolete-between-system-space staff-space)
+-  oddFooterMarkup = \markup { \tiny {"Gossec: Symphonie n°1 en si bémol"}}
++  oddFooterMarkup = \markup \column { \tiny {"Gossec: Symphonie n°1 en si bémol"} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+ }
+ \book{
+   \header {
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon1.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon1.ly
+index f0f4000b1..576973c4c 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon1.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon1.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+@@ -7,7 +9,7 @@
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-page-top-space = 5.0  top-system-spacing #'basic-distance = #(/ obsolete-page-top-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon2.ly b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon2.ly
+index 3a5f3213a..4cfeaf6d4 100644
+--- a/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon2.ly
++++ b/ftp/GossecFJ/Gossec-Symphonie-sib/Gossec-Symphonie-sib-lys/Violon2.ly
+@@ -1,5 +1,7 @@
+ \version "2.16.0"
+ 
++\include "Header.ly"
++
+ \paper{
+   #(define page-breaking ly:page-turn-breaking)
+   top-margin = 3.0
+@@ -7,7 +9,7 @@
+   obsolete-before-title-space = 3.0  score-markup-spacing #'basic-distance = #(/ obsolete-before-title-space staff-space)
+   obsolete-page-top-space = 5.0  top-system-spacing #'basic-distance = #(/ obsolete-page-top-space staff-space)
+   obsolete-between-system-padding = 3.0  system-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing #'padding = #(/ obsolete-between-system-padding staff-space)
+-  oddFooterMarkup = \markup {\tiny {"Gossec - Symphonie n°1 en si bémol "}}
++  oddFooterMarkup = \markup \column {\tiny {"Gossec - Symphonie n°1 en si bémol "} \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline } }
+   #(set-global-staff-size 24)
+   first-page-number = 2
+   ragged-last-bottom = ##f
+diff --git a/ftp/GranadosE/O37/oriental-duo/oriental-duo.ly b/ftp/GranadosE/O37/oriental-duo/oriental-duo.ly
+index 31e37c6a4..f1308ade9 100644
+--- a/ftp/GranadosE/O37/oriental-duo/oriental-duo.ly
++++ b/ftp/GranadosE/O37/oriental-duo/oriental-duo.ly
+@@ -8,7 +8,6 @@
+   style = "Romantic"
+   date = "1890"
+   source = "Barcelona: Casa Dostesio, n.d. (IMSLP01200)"
+-  mytagline = ##f
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -24,8 +23,6 @@
+ 
+   publishDate = "2017-10-27"
+   mutopiaId = "2200"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " ©" 2017 ""by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { \with-url #"http://creativecommons.org/licenses/by-sa/4.0/" "Creative Commons Attribution ShareAlike 4.0 International License" " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -37,13 +34,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##t
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #3 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/mutopia-header.ily b/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/mutopia-header.ily
+index dc66cdbd5..53ba2565d 100644
+--- a/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/mutopia-header.ily
++++ b/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/mutopia-header.ily
+@@ -13,6 +13,4 @@
+   mutopiainstrument =  "Flute, violin and guitar"
+   publishDate = "2019-06-23"
+   mutopiaId = "2241"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " ©" 2019 ""by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { \with-url #"http://creativecommons.org/licenses/by-sa/4.0/" "Creative Commons Attribution ShareAlike 4.0 International License" " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+diff --git a/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/styles.ily b/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/styles.ily
+index 88501a741..16da2d18f 100755
+--- a/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/styles.ily
++++ b/ftp/LoeilletJB/Op2No12/Op2No12-lys/common/styles.ily
+@@ -134,8 +134,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line {
+@@ -150,8 +150,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line {
+diff --git a/ftp/LutkinPC/TheLordBlessYou/brass-quartet/brass-quartet.ly b/ftp/LutkinPC/TheLordBlessYou/brass-quartet/brass-quartet.ly
+index 5b70edc3b..1e0138429 100644
+--- a/ftp/LutkinPC/TheLordBlessYou/brass-quartet/brass-quartet.ly
++++ b/ftp/LutkinPC/TheLordBlessYou/brass-quartet/brass-quartet.ly
+@@ -25,9 +25,7 @@
+   comptitle = \markup { \concat { \composer ": " \title } }
+   publishDate = "2018-12-11"
+   mutopiaId = "2239"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+-  myfoot = \markup{ \override #'(font-name . "DejaVu Sans,sans-serif") \column { \vspace #2 \abs-fontsize #8 \fill-line { \line { \concat { \publishDate "/" \mutopiaId } } \line { \comptitle } \line { \arranger } } } }
++  myfoot = \markup{ \override #'(font-name . "DejaVu Sans,sans-serif") \column { \vspace #2 \abs-fontsize #8 \fill-line { \line { \comptitle } \line { \arranger } } } }
+ }
+ 
+ 
+@@ -43,8 +41,8 @@
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+   oddFooterMarkup = \markup {
+     \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #2 \fromproperty #'header:copyright } }
+       \fill-line { \on-the-fly #not-first-page \fromproperty #'header:myfoot }
++      \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline }
+     }
+   }
+   evenFooterMarkup = \oddFooterMarkup
+diff --git a/ftp/LutkinPC/TheLordBlessYou/guitar-duo/guitar-duo.ly b/ftp/LutkinPC/TheLordBlessYou/guitar-duo/guitar-duo.ly
+index 514a8229f..bed2b3964 100644
+--- a/ftp/LutkinPC/TheLordBlessYou/guitar-duo/guitar-duo.ly
++++ b/ftp/LutkinPC/TheLordBlessYou/guitar-duo/guitar-duo.ly
+@@ -25,9 +25,7 @@
+   comptitle = \markup { \concat { \composer ": " \title } }
+   publishDate = "2018-12-06"
+   mutopiaId = "2235"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+-  myfoot = \markup{ \override #'(font-name . "DejaVu Sans,sans-serif") \column { \vspace #2 \abs-fontsize #8 \fill-line { \line { \concat { \publishDate "/" \mutopiaId } } \line { \comptitle } \line { \arranger } } } }
++  myfoot = \markup{ \override #'(font-name . "DejaVu Sans,sans-serif") \column { \vspace #2 \abs-fontsize #8 \fill-line { \line { \comptitle } \line { \arranger } } } }
+ }
+ 
+ 
+@@ -43,8 +41,8 @@
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+   oddFooterMarkup = \markup {
+     \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #2 \fromproperty #'header:copyright } }
+       \fill-line { \on-the-fly #not-first-page \fromproperty #'header:myfoot }
++      \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline }
+     }
+   }
+   evenFooterMarkup = \oddFooterMarkup
+diff --git a/ftp/MozartWA/KV265/guitar-duo-complete/guitar-duo-complete-lys/guitar-duo-complete.ly b/ftp/MozartWA/KV265/guitar-duo-complete/guitar-duo-complete-lys/guitar-duo-complete.ly
+index 1de750bb6..48c088cca 100644
+--- a/ftp/MozartWA/KV265/guitar-duo-complete/guitar-duo-complete-lys/guitar-duo-complete.ly
++++ b/ftp/MozartWA/KV265/guitar-duo-complete/guitar-duo-complete-lys/guitar-duo-complete.ly
+@@ -25,10 +25,8 @@
+   comptitle = \markup { \concat { "Mozart: " \title } }
+   publishDate = "2018-12-07"
+   mutopiaId = "2236"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ 
+-  myfoot = \markup{ \override #'(font-name . "DejaVu Sans,sans-serif") \column { \vspace #2 \abs-fontsize #8 \fill-line { \line { \concat { \publishDate "/" \mutopiaId } } \line { \comptitle } \line { \arranger } } } }
++  myfoot = \markup{ \override #'(font-name . "DejaVu Sans,sans-serif") \column { \vspace #2 \abs-fontsize #8 \fill-line { \line { \comptitle } \line { \arranger } } } }
+ }
+ 
+ \paper{
+@@ -43,8 +41,8 @@
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+   oddFooterMarkup = \markup {
+     \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #2 \fromproperty #'header:copyright } }
+       \fill-line { \on-the-fly #not-first-page \fromproperty #'header:myfoot }
++      \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline }
+     }
+   }
+   evenFooterMarkup = \oddFooterMarkup
+diff --git a/ftp/MozartWA/KV265/guitar-duo-varV/guitar-duo-varV.ly b/ftp/MozartWA/KV265/guitar-duo-varV/guitar-duo-varV.ly
+index a474f7efc..a0b2f9652 100644
+--- a/ftp/MozartWA/KV265/guitar-duo-varV/guitar-duo-varV.ly
++++ b/ftp/MozartWA/KV265/guitar-duo-varV/guitar-duo-varV.ly
+@@ -8,7 +8,6 @@
+   date = "1785"
+   source = "Paris: Porro, n.d. Plate 79." % see IMSLP104399
+   style = "Romantic"
+-  mytagline = ##f
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -23,8 +22,6 @@
+ 
+   publishDate = "2018-12-07"
+   mutopiaId = "2238"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -37,13 +34,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##f
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #1 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/common/styles.ily b/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/common/styles.ily
+index e09b7becd..a2e0eb2ba 100644
+--- a/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/common/styles.ily
++++ b/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/common/styles.ily
+@@ -154,8 +154,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        % Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        % Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       % Footer on all pages except first.
+       \fill-line { \on-the-fly #not-part-first-page { \referenceFooter } }
+@@ -166,8 +166,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        % Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        % Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       % Footer on all pages except the first.
+       \fill-line { \on-the-fly #not-part-first-page { \referenceFooter } }
+diff --git a/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/mutopia-header.ily b/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/mutopia-header.ily
+index eeedee10f..d76b2ee22 100644
+--- a/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/mutopia-header.ily
++++ b/ftp/MozartWA/KV488/Mozart-KV488/Mozart-KV488-lys/mutopia-header.ily
+@@ -19,6 +19,4 @@
+ 
+   publishDate = "2019-01-21"
+   mutopiaId = "2229"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+diff --git a/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/mutopia-header.ily b/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/mutopia-header.ily
+index 23fa345d3..aacc36750 100644
+--- a/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/mutopia-header.ily
++++ b/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/mutopia-header.ily
+@@ -23,6 +23,4 @@
+ 
+   publishDate = "2018-08-04"
+   mutopiaId = "2230"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+diff --git a/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/styles.ily b/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/styles.ily
+index 8b2a798ea..e92eabe98 100755
+--- a/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/styles.ily
++++ b/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-lys/common/styles.ily
+@@ -139,8 +139,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line {
+@@ -155,8 +155,8 @@
+     \override #'( baseline-skip . 0.5 )
+     \column {
+       \fill-line {
+-        %% Copyright header field only on first page.
+-        \on-the-fly #part-first-page \fromproperty #'header:copyright
++        %% Tagline header field only on last page.
++        \on-the-fly #last-page \fromproperty #'header:tagline
+       }
+       %% Added footer for all pages except first
+       \fill-line {
+diff --git a/ftp/OlsonJJ/recuerdos-luna/recuerdos-luna.ly b/ftp/OlsonJJ/recuerdos-luna/recuerdos-luna.ly
+index fe0de0f83..874985487 100644
+--- a/ftp/OlsonJJ/recuerdos-luna/recuerdos-luna.ly
++++ b/ftp/OlsonJJ/recuerdos-luna/recuerdos-luna.ly
+@@ -7,7 +7,6 @@
+   %arranger = "Dedos:  Dennis Burns"
+   composer = ##f
+   arranger = \markup { \abs-fontsize #10 \right-column { { "Arreglo:  Jeffrey Olson" } { "Dedos:  Dennis Burns" } } }
+-  myfoot = ##f
+   style = "Romantic"
+   date = "1802,1896,2017" % (by Beethoven, Tárrega, Olson)
+   mutopiadate = "1896"
+@@ -26,8 +25,6 @@
+ 
+   publishDate = "2017-10-29"
+   mutopiaId = "2201"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -40,13 +37,6 @@
+   bottom-margin = 12\mm
+   ragged-last-bottom = ##f
+   print-first-page-number = ##f
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #2 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:myfoot }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+ }
+ 
+diff --git a/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/JehovaQuamMulti_Score.ly b/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/JehovaQuamMulti_Score.ly
+index 02cc525a0..60401f5eb 100644
+--- a/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/JehovaQuamMulti_Score.ly
++++ b/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/JehovaQuamMulti_Score.ly
+@@ -23,7 +23,6 @@ mystaffsize = #15
+ 
+   publishDate = "2010-04-04"
+   mutopiaId = "1754"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Copyright © 2010. \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { Licensed under the Creative Commons Attribution-ShareAlike 3.0 (Unported) License, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/by-sa/3.0" http://creativecommons.org/licenses/by-sa/3.0 } } } }
+ }
+ 
+ %additional paper settings
+diff --git a/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/style.ily b/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/style.ily
+index c0c179bba..d30bc567e 100644
+--- a/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/style.ily
++++ b/ftp/PurcellH/Z135/JehovaQuamMulti/JehovaQuamMulti-lys/style.ily
+@@ -22,7 +22,7 @@
+                            "Courier"
+                            (/ mystaffsize 20)))
+   %footer
+-  oddFooterMarkup = \markup {
++  oddFooterMarkup = \markup \column {
+     \fill-line {
+       \tiny {
+         {"published using lilypond"}
+@@ -30,6 +30,7 @@
+         \epsfile #X #10 #"by-sa.eps"
+       }
+     }
++    \fill-line { \on-the-fly #last-page \fromproperty #'header:tagline }
+   }
+ }%paper
+ 
+diff --git a/ftp/SousaJP/TheStarsAndStripesForever/TheStarsAndStripesForever.ly b/ftp/SousaJP/TheStarsAndStripesForever/TheStarsAndStripesForever.ly
+index a8b6f9326..6ff9538b7 100644
+--- a/ftp/SousaJP/TheStarsAndStripesForever/TheStarsAndStripesForever.ly
++++ b/ftp/SousaJP/TheStarsAndStripesForever/TheStarsAndStripesForever.ly
+@@ -19,19 +19,12 @@
+ 
+   publishDate = "2017-11-06"
+   mutopiaId = "626"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white "ǀ" \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {"ǀ" "ǀ"}}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " — " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "Public Domain" " by the typesetter " " — free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white "ǀ" }}}
+-  tagline = ##f
+ }
+ 
+ \paper {
+   %#(set-paper-size "a4")      %uncomment to test specific paper size
+   %#(set-paper-size "letter")  %uncomment to test specific paper size
+   ragged-last-bottom = ##f
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #1 \fromproperty #'header:copyright } }
+-    }
+-  }
+ }
+ 
+ upper = \relative c'' {
+diff --git a/ftp/TarregaF/adelita-duo/adelita-duo.ly b/ftp/TarregaF/adelita-duo/adelita-duo.ly
+index 0c5884096..706aff37a 100644
+--- a/ftp/TarregaF/adelita-duo/adelita-duo.ly
++++ b/ftp/TarregaF/adelita-duo/adelita-duo.ly
+@@ -14,7 +14,6 @@
+   style = "Romantic"
+   date = "n.d."
+   source = "Valencia: Antich y Tena, n.d. Plate A.y.T. 361"
+-  mytagline = ##f
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -28,8 +27,6 @@
+ 
+   publishDate = "2016-01-24"
+   mutopiaId = "2102"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white \char ##x01C0 \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {\char ##x01C0 \char ##x01C0 }}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " " \char ##x2014 " " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "public domain " "by the typesetter " \char ##x2014 " free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white \char ##x01C0 }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -42,13 +39,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##t
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #1 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/TarregaF/lagrima-duo/lagrima-duo.ly b/ftp/TarregaF/lagrima-duo/lagrima-duo.ly
+index 3381d4af9..6adefed0a 100644
+--- a/ftp/TarregaF/lagrima-duo/lagrima-duo.ly
++++ b/ftp/TarregaF/lagrima-duo/lagrima-duo.ly
+@@ -14,7 +14,6 @@
+   style = "Romantic"
+   date = "1889-1909" % Tarrega d.1909, Alier d.1938
+   source = "Madrid: Ildefonso Alier, n.d. Plate 5230 A"
+-  mytagline = ##f
+ 
+   %            o_
+   %       (\___\/_____/)
+@@ -28,8 +27,6 @@
+ 
+   publishDate = "2016-01-24"
+   mutopiaId = "2103"
+-  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white \char ##x01C0 \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {\char ##x01C0 \char ##x01C0 }}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " " \char ##x2014 " " \concat { \publishDate "/" \mutopiaId }}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "public domain " "by the typesetter " \char ##x2014 " free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white \char ##x01C0 }}}
+-  tagline = ##f
+ }
+ 
+ \paper{
+@@ -42,13 +39,6 @@
+   ragged-last-bottom = ##f
+   print-first-page-number = ##t
+   evenHeaderMarkup = \oddHeaderMarkup % so all page numbers to right
+-  oddFooterMarkup = \markup {
+-    \column {
+-      \fill-line { \on-the-fly #first-page \column { \vspace #1 \fromproperty #'header:copyright } }
+-      \fill-line { \on-the-fly #last-page \fromproperty #'header:mytagline }
+-    }
+-  }
+-  evenFooterMarkup = \oddFooterMarkup
+ }
+ 
+ 
+diff --git a/ftp/Traditional/J95004-Doujan/J95004-Doujan.ly b/ftp/Traditional/J95004-Doujan/J95004-Doujan.ly
+index 03b7f5b0e..d082a70b9 100644
+--- a/ftp/Traditional/J95004-Doujan/J95004-Doujan.ly
++++ b/ftp/Traditional/J95004-Doujan/J95004-Doujan.ly
+@@ -2,20 +2,9 @@
+ \version "2.12.0"
+ % automatically converted from J95004-Doujan.xml
+ 
+-tsfooter = \markup {
+-  \column {
+-    \line {"Arranged by:  Nagai, Iwai and Obata, Kenhachiro"}
+-    \line {"Source:  Seiyo gakufu Nihon zokkyokushu,  pub. Miki Shoten, Osaka, 1895."}
+-    \line {"English title:  \"A Collection of Japanese Popular Music.\""}
+-    \line {"Copyright Public Domain  Typeset by Tom Potter 2007"}
+-    \line {"http://www.daisyfield.com/music/"}
+-  }
+-}
+-
+ \paper {
+   top-margin = 2 \cm
+   bottom-margin = 2 \cm
+-  oddFooterMarkup = \tsfooter
+ }
+ 
+ \header {
+@@ -38,7 +27,6 @@ tsfooter = \markup {
+   arranger = "Arr. Y. Nagai, K. Obata"
+   publishDate = "2010-04-04"
+   mutopiaId = "1763"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ shamisenOne =  {
+diff --git a/ftp/Traditional/J95006-ChidoriMeimei/J95006-ChidoriMeimei.ly b/ftp/Traditional/J95006-ChidoriMeimei/J95006-ChidoriMeimei.ly
+index 09ee680d8..ffc9835c1 100644
+--- a/ftp/Traditional/J95006-ChidoriMeimei/J95006-ChidoriMeimei.ly
++++ b/ftp/Traditional/J95006-ChidoriMeimei/J95006-ChidoriMeimei.ly
+@@ -1,20 +1,9 @@
+ 
+ \version "2.12.0"
+ 
+-tsfooter = \markup {
+-  \column {
+-    \line {"Arranged by:  Nagai, Iwai and Obata, Kenhachiro"}
+-    \line {"Source:  Seiyo gakufu Nihon zokkyokushu,  pub. Miki Shoten, Osaka, 1895."}
+-    \line {"English title:  \"A Collection of Japanese Popular Music.\""}
+-    \line {"Copyright Public Domain  Typeset by Tom Potter 2007"}
+-    \line {"http://www.daisyfield.com/music/"}
+-  }
+-}
+-
+ \paper {
+   top-margin = 2 \cm
+   bottom-margin = 2 \cm
+-  oddFooterMarkup = \tsfooter
+ }
+ 
+ \header {
+@@ -37,7 +26,6 @@ tsfooter = \markup {
+   arranger = "Arr. Y. Nagai, K. Obata"
+   publishDate = "2010-04-04"
+   mutopiaId = "1765"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ shamisenOne =  {
+diff --git a/ftp/Traditional/J95010-NisshinDanpan/J95010-NisshinDanpan.ly b/ftp/Traditional/J95010-NisshinDanpan/J95010-NisshinDanpan.ly
+index 9c80182ce..be33c9a24 100644
+--- a/ftp/Traditional/J95010-NisshinDanpan/J95010-NisshinDanpan.ly
++++ b/ftp/Traditional/J95010-NisshinDanpan/J95010-NisshinDanpan.ly
+@@ -1,20 +1,9 @@
+ 
+ \version "2.12.0"
+ 
+-tsfooter = \markup {
+-  \column {
+-    \line {"Arranged by:  Nagai, Iwai and Obata, Kenhachiro"}
+-    \line {"Source:  Seiyo gakufu Nihon zokkyokushu,  pub. Miki Shoten, Osaka, 1895."}
+-    \line {"English title:  \"A Collection of Japanese Popular Music.\""}
+-    \line {"Copyright Public Domain  Typeset by Tom Potter 2007"}
+-    \line {"http://www.daisyfield.com/music/"}
+-  }
+-}
+-
+ \paper {
+   top-margin = 2 \cm
+   bottom-margin = 2 \cm
+-  oddFooterMarkup = \tsfooter
+ }
+ 
+ \header {
+@@ -36,7 +25,6 @@ tsfooter = \markup {
+   arranger = "Arr. Y. Nagai, K. Obata"
+   publishDate = "2010-04-04"
+   mutopiaId = "1766"
+-  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \concat { \publishDate "/" \mutopiaId } } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+ }
+ 
+ shamisenOne =  {
+-- 
+2.56.1
+

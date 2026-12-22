@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: 0BSD OR CC0-1.0
 #
 # Regressions of MutopiaProject/MutopiaProject#1204, the generated footers:
-# every piece engraved at BASE, the commit before the pull request, and at
-# HEAD, its last commit, then the published sources of HEAD engraved
-# without the catalog, which should print the same footers.  Each shard
-# compares the three builds of its pieces with compare-shard.sh, and the
+# every piece engraved at BASE and at HEAD, then the published sources of
+# HEAD engraved without the catalog, which should print the same footers.
+# HEAD is HEAD_PARENT with the commits of patches/ applied, which are not
+# pushed yet.  Each shard compares the three builds of its pieces with
+# compare-shard.sh and fails when a PDF of HEAD lacks the footer on its
+# last page or prints one without the date, ID, or typesetter, and the
 # site jobs build the website and the books of both commits.
 name: mutopia-footers-regressions
 on: push
@@ -17,8 +19,8 @@ defaults:
   run:
     shell: bash
 env:
-  BASE: cf4e44275bff75e8ce1f35f58c546a4a5186cdcc
-  HEAD: a3fc6712ca7059e829f01f25fc372a1640cfb81d
+  BASE: 5f90fd8c505076a5aa03ff91f7e3c086ddb5958e
+  HEAD_PARENT: ccc86e0417f30bb7be9c63d7d4e24d7094cf31c2
 jobs:
   shard:
     strategy:
@@ -33,7 +35,7 @@ jobs:
       - uses: actions/checkout@main
         with:
           repository: MutopiaProject/MutopiaProject
-          ref: ${{ env.HEAD }}
+          ref: ${{ env.HEAD_PARENT }}
       - uses: actions/checkout@main
         with:
           repository: MutopiaProject/MutopiaProject
@@ -42,6 +44,11 @@ jobs:
       - uses: actions/checkout@main
         with:
           path: _session
+      - name: Apply the patches of HEAD
+        run: |
+          git -c user.name=runner-sandbox -c user.email=runner-sandbox@example.org \
+            am --quiet _session/patches/*.patch
+          git log --oneline "$HEAD_PARENT.."
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
@@ -80,6 +87,11 @@ jobs:
           nix develop --command bash -c 'cd _repub && make --jobs="$(nproc)" pack'
       - name: Compare
         run: bash _session/compare-shard.sh _base . _repub report
+      - name: Check the footers of HEAD
+        run: |
+          awk -F '\t' '$3 != "ok"' report/lastpage.tsv >report/lastpage-bad.tsv
+          cat report/lastpage-bad.tsv report/thin.tsv
+          [[ ! -s report/lastpage-bad.tsv && ! -s report/thin.tsv ]]
       - uses: actions/upload-artifact@main
         if: always()
         with:
@@ -99,6 +111,7 @@ jobs:
           retention-days: 3
   site:
     needs: shard
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -109,7 +122,17 @@ jobs:
       - uses: actions/checkout@main
         with:
           repository: MutopiaProject/MutopiaProject
-          ref: ${{ matrix.commit == 'base' && env.BASE || env.HEAD }}
+          ref: ${{ matrix.commit == 'base' && env.BASE || env.HEAD_PARENT }}
+      - uses: actions/checkout@main
+        if: matrix.commit == 'head'
+        with:
+          path: _session
+      - name: Apply the patches of HEAD
+        if: matrix.commit == 'head'
+        run: |
+          git -c user.name=runner-sandbox -c user.email=runner-sandbox@example.org \
+            am --quiet _session/patches/*.patch
+          rm --recursive --force _session
       - uses: cachix/install-nix-action@master
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
