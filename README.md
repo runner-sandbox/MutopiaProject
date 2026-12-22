@@ -17,7 +17,12 @@ the head without the catalog, which should print the same footers.
   header lists: statuses, new and gone log lines, output files, page
   counts, PDFs whose words of some page differ outside the footer zones,
   the footers of the first and last pages, MIDI files that differ, and
-  how the published sources differ from the build.
+  how the published sources differ from the build.  It also checks the
+  full text of the last page of each PDF of HEAD against the date, ID,
+  typesetter, and license of the metadata of the piece, and lists the
+  footers of HEAD that lack the date and ID or the typesetter.  The step
+  "Check the footers of HEAD" fails the shard when either check lists a
+  PDF.
 
 ## Runs
 
@@ -81,6 +86,32 @@ the head without the catalog, which should print the same footers.
   where a line ends 0.01 pt apart in the two builds.  The logs of
   `BachJS/BWV828/4-Partita`, whose PDFs are the same, report one rest
   collision in place of another.
+- 51068981814 (`0403271`): base 5f90fd8c5, the head of #1204 then, and
+  as head ccc86e041, the first 8 commits of #1204, with the patches of
+  the 8 commits that fix the footers of 86 pieces, the first run with
+  the footer checks.  Both site jobs succeeded.  The footer check failed
+  in 7 shards: on the pieces that #1209 fixes, on the 5 unpublished
+  pieces without a date or ID, on `BachJS/BWV854/BWV854_Praeludium_IX_rh`
+  without a typesetter, and on the 18 PDFs of the parts of
+  `MozartWA/KV488/Mozart-KV488`, whose empty last bookpart, which
+  LilyPond skipped, kept the tagline off the last page.  #1204 then
+  removed that bookpart.
+- 51130031330 (`b368f7a`): base e47a25fe0, master, and head a25ab9010,
+  #1204 with the fixes, rebased onto it.  1,817 pieces engrave at both,
+  290 fail at both, 23 engrave only at the head, and none fails only at
+  the head.  The footer check failed in the same 7 shards, on the same
+  pieces but KV488.  The published source of
+  `BachJS/BWV988/bwv-988-guitar` printed its footers without the ID, as
+  the build dropped the `mutopiaId` line that its `\fromproperty` form
+  reads; #1204 then kept it.
+- 51139779749 (`7699d8f`): base e47a25fe0 and head 0b2d61683, the run
+  that the Testing section of #1204 reports.  The reports match those of
+  the last run, but that the published source of bwv-988-guitar prints
+  the text of the build, with glyphs less than a hundredth of a point
+  apart, and that the logs of `BachJS/BWV656/bwv656`,
+  `BachJS/BWV828/4-Partita`, and `RegerM/O138/nachtlied` report other
+  rest collisions.  The footer check failed in the same 7 shards, and
+  both site jobs succeeded.
 
 ## Notes
 
