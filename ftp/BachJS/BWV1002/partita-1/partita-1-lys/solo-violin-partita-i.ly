@@ -5,14 +5,14 @@
   line-width = 180.\mm
 }
 
-I = #(string-append "1-" instr ".ly")
-II = #(string-append "2-" instr ".ly")
-III = #(string-append "3-" instr ".ly")
-IV = #(string-append "4-" instr ".ly")
-V = #(string-append "5-" instr ".ly")
-VI = #(string-append "6-" instr ".ly")
-VII = #(string-append "7-" instr ".ly")
-VIII = #(string-append "8-" instr ".ly")
+I = #(string-append "1-" instr ".ily")
+II = #(string-append "2-" instr ".ily")
+III = #(string-append "3-" instr ".ily")
+IV = #(string-append "4-" instr ".ily")
+V = #(string-append "5-" instr ".ily")
+VI = #(string-append "6-" instr ".ily")
+VII = #(string-append "7-" instr ".ily")
+VIII = #(string-append "8-" instr ".ily")
 
 \include \I
 \include \II
