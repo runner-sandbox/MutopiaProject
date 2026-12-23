@@ -53,7 +53,7 @@ padMarkup = #(define-music-function (padding) (number?)
   title = "Recuerdos de la Alhambra"
   composer =  "Francisco Tárrega (1852-1909)"
 
-  copyright = \markup { \teeny \center-align { "Copyright © 2009" "Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License" "http://creativecommons.org/licenses/by-sa/4.0." } }
+  copyright = \markup { \teeny \center-column { "Copyright © 2009" "Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License" "http://creativecommons.org/licenses/by-sa/4.0." } }
   publishDate = "2009-05-09"
   mutopiaId = "810"
   license = "CC-BY-SA-4.0"
