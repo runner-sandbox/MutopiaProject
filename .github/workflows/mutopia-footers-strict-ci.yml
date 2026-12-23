@@ -6,7 +6,7 @@
 # request: 16 jobs engrave a shard each, one job builds the website and
 # runs make --keep-going check, nix flake check runs on GNU/Linux and
 # Darwin, and the piece command builds the pieces that differ from
-# strict-ci in the Nix sandbox.  The merge commits are ancestors of this
+# strict-ci in the Nix sandbox.  The test commits are ancestors of this
 # branch; FOOTERS and STACK name them.
 name: mutopia-footers-strict-ci
 on:
@@ -23,8 +23,8 @@ defaults:
     shell: bash
 env:
   STRICT_CI: aad495bf8333e61f846a062faa929cd8b1bfc649
-  FOOTERS: 1fe8cbe3a85d81f2af161f8961b52d3789545ea0
-  STACK: 63b86d2e94b65c6be75dff09f9eff895c82f45dd
+  FOOTERS: 1086da6d5862bf8b56c618a0e3d7081618333ff3
+  STACK: afe7b6e36e0a56a6a52068121dfe985a3c345d8c
 jobs:
   pieces:
     strategy:
